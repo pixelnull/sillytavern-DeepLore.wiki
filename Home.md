@@ -2,7 +2,7 @@
 
 **AI-Powered Obsidian Vault Lorebook for SillyTavern**
 
-DeepLore Enhanced connects your [Obsidian](https://obsidian.md/) vault to [SillyTavern](https://github.com/SillyTavern/SillyTavern), automatically injecting relevant lore entries into your AI prompts. It combines keyword matching with AI-powered semantic search to find entries that are contextually relevant to your conversation -- even when no exact keywords match.
+DeepLore Enhanced connects your [Obsidian](https://obsidian.md/) vault to [SillyTavern](https://github.com/SillyTavern/SillyTavern), automatically injecting relevant lore entries into your AI prompts. It combines keyword matching with AI-powered semantic search to find entries that are contextually relevant to your conversation, even when no exact keywords match.
 
 > **Looking for the base version?** [DeepLore](https://github.com/pixelnull/sillytavern-DeepLore) is the stable, keyword-only version recommended for most users. DeepLore Enhanced is a superset that adds AI search and advanced features.
 
@@ -10,16 +10,16 @@ DeepLore Enhanced connects your [Obsidian](https://obsidian.md/) vault to [Silly
 
 ## Key Features
 
-- **Two-stage pipeline** -- Keywords pre-filter, then AI selects the best matches
-- **Any AI provider** -- Works with Anthropic, OpenAI, OpenRouter, or any provider via SillyTavern's Connection Manager
-- **Context Cartographer** -- See exactly which lore was injected and why on each message
-- **Session Scribe** -- Auto-summarize sessions back to your Obsidian vault
-- **Conditional gating** -- Entries that depend on or block other entries
-- **Per-entry injection** -- Override injection position, depth, and role per entry
-- **Cooldown/warmup tags** -- Fine-grained control over when entries trigger
-- **New chat bootstrapping** -- Seed entries and bootstrap injection for early conversations
-- **Vault sync** -- Auto-detect changes in your vault
-- **Diagnostic tools** -- Analytics, health checks, pipeline inspector
+- **Two-stage pipeline:** Keywords pre-filter, then AI selects the best matches
+- **Any AI provider:** Works with Anthropic, OpenAI, OpenRouter, or any provider via SillyTavern's Connection Manager
+- **Context Cartographer:** See exactly which lore was injected and why on each message
+- **Session Scribe:** Auto-summarize sessions back to your Obsidian vault
+- **Conditional gating:** Entries that depend on or block other entries
+- **Per-entry injection:** Override injection position, depth, and role per entry
+- **Cooldown/warmup tags:** Fine-grained control over when entries trigger
+- **New chat bootstrapping:** Seed entries and bootstrap injection for early conversations
+- **Vault sync:** Auto-detect changes in your vault
+- **Diagnostic tools:** Analytics, health checks, pipeline inspector
 
 ## Prerequisites
 

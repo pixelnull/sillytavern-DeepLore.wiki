@@ -6,7 +6,7 @@ This page explains how to create lorebook entries in your Obsidian vault for Dee
 
 1. You write notes in Obsidian with YAML frontmatter
 2. Notes tagged with `#lorebook` are indexed as lorebook entries
-3. The `keys` field lists keywords -- when those keywords appear in recent chat messages, the entry is injected into the AI prompt
+3. The `keys` field lists keywords. When those keywords appear in recent chat messages, the entry is injected into the AI prompt
 4. With [[AI Search]] enabled, a `summary` field helps the AI decide when to select the entry even without exact keyword matches
 
 That's it. Tag it, give it keywords, write your lore.
@@ -19,7 +19,7 @@ Every entry needs YAML frontmatter between `---` fences at the top of the file. 
 |-------|------|---------|-------------|
 | `tags` | array | *(required)* | Must include `lorebook`. Can also include special tags (see below). |
 | `keys` | array | `[]` | Keywords that trigger this entry when they appear in chat. |
-| `priority` | number | `100` | Sort order -- lower numbers are injected first. See [priority guidelines](#priority-guidelines). |
+| `priority` | number | `100` | Sort order. Lower numbers are injected first. See [priority guidelines](#priority-guidelines). |
 | `summary` | string | `""` | AI selection summary (up to 600 chars). Used by [[AI Search]] to decide relevance. **Not injected into the writing AI.** |
 | `requires` | array | `[]` | Entry titles that must ALL be matched for this entry to activate. |
 | `excludes` | array | `[]` | Entry titles that, if ANY are matched, block this entry. |
@@ -48,10 +48,10 @@ Add these alongside `#lorebook` to change how an entry behaves:
 | Tag | Behavior |
 |-----|----------|
 | `#lorebook` | Marks this note as a lorebook entry (required). |
-| `#lorebook-always` | **Constant** -- always injected regardless of keywords or AI. |
-| `#lorebook-never` | **Excluded** -- never injected, even if keywords match. |
-| `#lorebook-seed` | **Seed** -- content is sent to the AI search model as story context on new chats. Not injected into the writing AI. |
-| `#lorebook-bootstrap` | **Bootstrap** -- force-injected when the chat is short (below the New Chat Threshold, default 3 messages), then becomes a regular keyword entry. |
+| `#lorebook-always` | **Constant.** Always injected regardless of keywords or AI. |
+| `#lorebook-never` | **Excluded.** Never injected, even if keywords match. |
+| `#lorebook-seed` | **Seed.** Content is sent to the AI search model as story context on new chats. Not injected into the writing AI. |
+| `#lorebook-bootstrap` | **Bootstrap.** Force-injected when the chat is short (below the New Chat Threshold, default 3 messages), then becomes a regular keyword entry. |
 
 Tags are configurable in [[Settings Reference]]. The defaults above assume you haven't changed them.
 
@@ -74,18 +74,18 @@ Use [[wikilinks]] to cross-reference other entries.
 
 The `<div class="meta-block">` is optional but recommended. It provides a compact, structured summary of key facts that the AI can parse quickly. The fields inside depend on the entry type (see templates below).
 
-Use `[[wikilinks]]` to reference other entries in your vault. DeepLore uses these links for recursive scanning -- if entry A is matched and links to entry B, entry B becomes a candidate too.
+Use `[[wikilinks]]` to reference other entries in your vault. DeepLore uses these links for recursive scanning. If entry A is matched and links to entry B, entry B becomes a candidate too.
 
 ## Writing Good Summaries
 
 The `summary` field is used **only** by [[AI Search]] to decide whether to select an entry. It is never injected into the writing AI's context (the full content handles that).
 
 A good summary answers three questions:
-1. **What is this?** -- Category, role, core identity (1 sentence)
-2. **When should it be selected?** -- Situations, triggers, relevant topics (1-2 sentences)
-3. **Key relationships** -- Connected entries, if important (brief)
+1. **What is this?** Category, role, core identity (1 sentence)
+2. **When should it be selected?** Situations, triggers, relevant topics (1-2 sentences)
+3. **Key relationships.** Connected entries, if important (brief)
 
-**Bad summary** (describes appearance -- useless for selection):
+**Bad summary** (describes appearance, useless for selection):
 > "Kael is tall with silver hair and violet eyes. He commands the shadows with an iron will and speaks in a low, measured tone."
 
 **Good summary** (tells the AI *when* to pick this entry):

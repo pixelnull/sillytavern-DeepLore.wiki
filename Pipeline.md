@@ -75,17 +75,17 @@ No API calls, no latency. Good for simple setups or when you want full control v
 Before matching, the pipeline checks if the cached vault index is stale (based on Cache TTL). If expired, it re-fetches all `#lorebook` entries from Obsidian via the server plugin, parses frontmatter, extracts wikilinks, and builds the `VaultEntry[]` array.
 
 ### Keyword Matching
-1. **Build scan text** — Concatenate the last N messages (Scan Depth setting, default 4)
-2. **Check each entry's keys** — For each entry with `keys`, test if any keyword appears in the scan text
+1. **Build scan text**: Concatenate the last N messages (Scan Depth setting, default 4)
+2. **Check each entry's keys**: For each entry with `keys`, test if any keyword appears in the scan text
    - Respects Case Sensitive and Match Whole Words settings
    - Entries with per-entry `scanDepth` use their own message window
-3. **Warmup check** — If entry has `warmup: N`, count keyword occurrences; skip if below threshold
-4. **Cooldown check** — If entry is in cooldown, skip it
-5. **Re-injection cooldown** — If entry was injected within N generations, skip it
-6. **Recursive scanning** — If enabled, scan matched entries' content for keywords that trigger more entries. Repeats up to Max Recursion Steps. Entries with `excludeRecursion: true` are skipped.
-7. **Active Character Boost** — If enabled, auto-match the active character's entry by name/keyword even if not mentioned in chat
-8. **Constants** — Entries tagged `#lorebook-always` are always included regardless of keywords
-9. **Bootstrap** — If chat is below New Chat Threshold, `#lorebook-bootstrap` entries are force-included
+3. **Warmup check**: If entry has `warmup: N`, count keyword occurrences; skip if below threshold
+4. **Cooldown check**: If entry is in cooldown, skip it
+5. **Re-injection cooldown**: If entry was injected within N generations, skip it
+6. **Recursive scanning**: If enabled, scan matched entries' content for keywords that trigger more entries. Repeats up to Max Recursion Steps. Entries with `excludeRecursion: true` are skipped.
+7. **Active Character Boost**: If enabled, auto-match the active character's entry by name/keyword even if not mentioned in chat
+8. **Constants**: Entries tagged `#lorebook-always` are always included regardless of keywords
+9. **Bootstrap**: If chat is below New Chat Threshold, `#lorebook-bootstrap` entries are force-included
 
 ### AI Search
 See [[AI Search]] for full details. In brief:
@@ -98,20 +98,20 @@ See [[AI Search]] for full details. In brief:
 After selection, entries with `requires` and `excludes` fields are evaluated:
 - **requires:** ALL listed entry titles must be in the matched set, or this entry is removed
 - **excludes:** If ANY listed entry title is in the matched set, this entry is removed
-- Resolution is **iterative** — removing one entry can cascade to remove others that require it
+- Resolution is **iterative**. Removing one entry can cascade to remove others that require it.
 
 ### Budget & Formatting
 1. Sort remaining entries by priority (lower number first)
 2. Apply Max Entries cap (if Unlimited Entries is off)
-3. Apply Token Budget cap (if Unlimited Token Budget is off) — entries are added in priority order until budget is reached
+3. Apply Token Budget cap (if Unlimited Token Budget is off). Entries are added in priority order until budget is reached.
 4. Format each entry using the Injection Template (`{{title}}` and `{{content}}` macros)
 5. Group entries by their effective injection position (global default or per-entry override)
 
 ### Injection
 Each group is injected separately into SillyTavern via `setExtensionPrompt()`:
-- **Before Main Prompt** — Injected before the system prompt / story string
-- **After Main Prompt** — Injected after the system prompt / story string
-- **In-chat** — Injected as a message at the specified depth and role
+- **Before Main Prompt**: Injected before the system prompt / story string
+- **After Main Prompt**: Injected after the system prompt / story string
+- **In-chat**: Injected as a message at the specified depth and role
 
 If **Allow World Info Scan** is enabled, SillyTavern's built-in World Info system can scan the injected lore for additional WI keyword matches.
 

@@ -91,7 +91,7 @@ warmup: 3  # Keyword must appear 3+ times in scan text before first trigger
 ```
 
 **Notes:**
-- Only affects the first trigger — once an entry has triggered, it matches normally afterward
+- Only affects the first trigger. Once an entry has triggered, it matches normally afterward.
 - Count is based on occurrences in the scan text, not unique messages
 
 ---
@@ -173,7 +173,7 @@ On a brand new chat (below the New Chat Threshold, default 3 messages), two feat
 ### Seed Entries (`#lorebook-seed`)
 - Entry content is sent to the AI as additional story context alongside the chat
 - Helps the AI understand your setting and make better entry selections from minimal context
-- NOT injected into the writing AI's context — only informs AI search
+- NOT injected into the writing AI's context. Only informs AI search.
 - When seed mode is active, AI is instructed to fill to maxEntries selections (more aggressive)
 
 ### Bootstrap Entries (`#lorebook-bootstrap`)

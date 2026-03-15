@@ -26,8 +26,8 @@ Show connection info, entry counts, AI search stats, and cache status in a popup
 Send all vault entries to the AI for review. Opens a popup with the AI's analysis.
 
 **Usage:**
-- `/dle-review` — General review of all entries
-- `/dle-review Are there any contradictions between character backstories?` — Ask a specific question
+- `/dle-review` General review of all entries
+- `/dle-review Are there any contradictions between character backstories?` Ask a specific question
 
 **Notes:**
 - Uses the same AI connection as AI Search (Connection Profile or Custom Proxy)
@@ -40,8 +40,8 @@ Send all vault entries to the AI for review. Opens a popup with the AI's analysi
 Write a session summary note to your Obsidian vault on demand.
 
 **Usage:**
-- `/dle-scribe` — Summarize the full session
-- `/dle-scribe What happened with the sword?` — Summarize with a specific focus topic
+- `/dle-scribe` Summarize the full session
+- `/dle-scribe What happened with the sword?` Summarize with a specific focus topic
 
 **Notes:**
 - Requires Session Scribe to be enabled in settings

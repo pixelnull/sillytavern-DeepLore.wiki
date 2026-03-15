@@ -1,6 +1,6 @@
 # AI Search
 
-AI search adds a semantic understanding layer on top of keyword matching. Instead of only matching exact keywords, an AI model reads the recent chat context alongside a compact manifest of vault entries and selects which ones are contextually relevant -- even when no exact keywords appear in the conversation.
+AI search adds a semantic understanding layer on top of keyword matching. Instead of only matching exact keywords, an AI model reads the recent chat context alongside a compact manifest of vault entries and selects which ones are contextually relevant, even when no exact keywords appear in the conversation.
 
 This is the feature that makes DeepLore Enhanced different from base DeepLore.
 
@@ -10,8 +10,8 @@ This is the feature that makes DeepLore Enhanced different from base DeepLore.
 
 When AI search is enabled, every generation goes through a two-part process:
 
-1. **Build a manifest** -- A compact summary of candidate entries is assembled (see [Manifest Format](#manifest-format) below)
-2. **Ask the AI** -- The manifest, a system prompt, and recent chat messages are sent to an AI model, which returns a JSON array of selected entries with confidence levels and reasons
+1. **Build a manifest.** A compact summary of candidate entries is assembled (see [Manifest Format](#manifest-format) below)
+2. **Ask the AI.** The manifest, a system prompt, and recent chat messages are sent to an AI model, which returns a JSON array of selected entries with confidence levels and reasons
 
 The AI's selections (plus any constant/bootstrap entries) become the final set of entries injected into the prompt. See [[Pipeline]] for where AI search fits in the full generation flow.
 
@@ -36,7 +36,7 @@ Keywords run first as a broad pre-filter. Only keyword-matched candidates are se
 
 ### AI Only
 
-Skips keyword matching entirely. A manifest of **all** non-constant vault entries is sent to the AI. More thorough -- the AI can find entries that have no keyword overlap with the chat -- but uses more tokens and takes longer.
+Skips keyword matching entirely. A manifest of **all** non-constant vault entries is sent to the AI. More thorough (the AI can find entries that have no keyword overlap with the chat) but uses more tokens and takes longer.
 
 | Step | What happens |
 |------|--------------|
@@ -54,7 +54,7 @@ AI search needs an AI model to call. DeepLore Enhanced supports two ways to conn
 
 ### Connection Profile (recommended)
 
-Uses a saved SillyTavern Connection Manager profile. Any provider works -- Anthropic, OpenAI, OpenRouter, local models, anything you have set up in SillyTavern.
+Uses a saved SillyTavern Connection Manager profile. Any provider works: Anthropic, OpenAI, OpenRouter, local models, anything you have set up in SillyTavern.
 
 - No separate proxy or server needed
 - Calls are made client-side via `ConnectionManagerRequestService`
@@ -86,9 +86,9 @@ Summary of the next entry.
 ---
 ```
 
-- **`(Ntok)`** -- Estimated token cost of the full entry content. Helps the AI consider budget when selecting.
-- **`->`** -- Shows wikilink relationships to other entries. Helps the AI follow relationship chains.
-- **Summary text** -- Comes from the `summary` frontmatter field if present. Otherwise, the entry content is truncated to the **Manifest Summary Length** setting (default 600 characters).
+- **`(Ntok)`:** Estimated token cost of the full entry content. Helps the AI consider budget when selecting.
+- **`->`:** Shows wikilink relationships to other entries. Helps the AI follow relationship chains.
+- **Summary text:** Comes from the `summary` frontmatter field if present. Otherwise, the entry content is truncated to the **Manifest Summary Length** setting (default 600 characters).
 
 The manifest also includes a header that tells the AI:
 - How many candidate entries are in the manifest
@@ -109,11 +109,11 @@ The default system prompt instructs the AI to:
 - Act as a lore librarian for a roleplay session
 - Select up to `{{maxEntries}}` entries (replaced with your Max Entries setting)
 - Follow a priority order for selection:
-  1. **Direct references** -- Characters, places, items, or events explicitly mentioned
-  2. **Active context** -- Current location, present characters, ongoing events
-  3. **Relationship chains** -- Follow `->` links between related entries
-  4. **Metadata triggers** -- Match `[Triggers: ...]` fields against the conversation
-  5. **Thematic relevance** -- Tone and theme matching (betrayal, romance, combat, etc.)
+  1. **Direct references:** Characters, places, items, or events explicitly mentioned
+  2. **Active context:** Current location, present characters, ongoing events
+  3. **Relationship chains:** Follow `->` links between related entries
+  4. **Metadata triggers:** Match `[Triggers: ...]` fields against the conversation
+  5. **Thematic relevance:** Tone and theme matching (betrayal, romance, combat, etc.)
 - Prefer fewer, highly relevant entries over many loosely related ones
 - Consider token cost when selecting
 - Return a JSON array: `[{"title": "...", "confidence": "high|medium|low", "reason": "..."}]`
@@ -130,7 +130,7 @@ AI search caches results to avoid redundant API calls:
 - The chat context + candidate manifest are hashed together (the search mode is also included in the hash)
 - If the hash matches the previous call, cached results are reused with no API call
 - This means **regenerations and swipes** reuse cached results automatically
-- The cache is **single-entry** -- only the most recent result is stored
+- The cache is **single-entry**, storing only the most recent result
 - Cache is cleared whenever chat context changes (new message, different chat, etc.)
 
 Cache hits are tracked in the AI Stats display (see below).
@@ -178,10 +178,10 @@ The timeout is configurable (default 10,000ms, range 1,000-30,000ms).
 
 The AI Search section of the settings panel displays session statistics:
 
-- **AI Calls** -- Number of API calls made this session
-- **Cache Hits** -- Number of times cached results were reused
-- **Input Tokens** -- Estimated total input tokens sent (proxy mode only; profile mode does not report usage)
-- **Output Tokens** -- Estimated total output tokens received (proxy mode only)
+- **AI Calls:** Number of API calls made this session
+- **Cache Hits:** Number of times cached results were reused
+- **Input Tokens:** Estimated total input tokens sent (proxy mode only; profile mode does not report usage)
+- **Output Tokens:** Estimated total output tokens received (proxy mode only)
 
 These stats reset on page refresh.
 
@@ -193,15 +193,15 @@ These stats reset on page refresh.
 - **Use Two-Stage mode** to reduce manifest size. Keywords pre-filter the candidates, so the AI only sees relevant entries instead of the entire vault.
 - **Keep Manifest Summary Length reasonable.** The default of 600 characters is a good balance. Longer summaries use more tokens; shorter ones give the AI less to work with.
 - **Keep AI Scan Depth low.** The default of 4 messages is usually sufficient. Higher values send more chat history to the AI, increasing token cost.
-- **Use a fast, cheap model.** The AI search task is simple classification -- Haiku-class models handle it well and respond quickly. You do not need a frontier model for this.
+- **Use a fast, cheap model.** The AI search task is simple classification. Haiku-class models handle it well and respond quickly. You do not need a frontier model for this.
 - **Let caching work for you.** Regenerations and swipes are free (cached). The AI is only called when the chat context actually changes.
 
 ---
 
 ## Related Pages
 
-- [[Pipeline]] -- Where AI search fits in the full generation flow
-- [[Settings Reference]] -- All AI search settings documented
-- [[Writing Vault Entries]] -- How to write entries and summaries that work well with AI search
-- [[Features]] -- Overview of all DeepLore Enhanced features
-- [[Installation]] -- How to set up AI search connections
+- [[Pipeline]]: Where AI search fits in the full generation flow
+- [[Settings Reference]]: All AI search settings documented
+- [[Writing Vault Entries]]: How to write entries and summaries that work well with AI search
+- [[Features]]: Overview of all DeepLore Enhanced features
+- [[Installation]]: How to set up AI search connections

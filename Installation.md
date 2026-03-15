@@ -10,7 +10,7 @@ Before you begin, make sure you have:
 - [Obsidian](https://obsidian.md/) with the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) community plugin installed and enabled
 - Server plugins enabled in SillyTavern (`enableServerPlugins: true` in `config.yaml`)
 - **For AI search** (one of):
-  - A saved Connection Manager profile in SillyTavern (any provider -- Anthropic, OpenAI, OpenRouter, etc.)
+  - A saved Connection Manager profile in SillyTavern (any provider: Anthropic, OpenAI, OpenRouter, etc.)
   - [claude-code-proxy](https://github.com/horselock/claude-code-proxy) running locally
 
 > **Do NOT run both DeepLore and DeepLore Enhanced.** They will conflict. Pick one.
@@ -90,7 +90,7 @@ If this line does not exist, add it.
 
 ## Step 4: Restart SillyTavern
 
-Stop and restart SillyTavern. Check the server console -- you should see a line confirming the DeepLore Enhanced plugin loaded.
+Stop and restart SillyTavern. Check the server console. You should see a line confirming the DeepLore Enhanced plugin loaded.
 
 ---
 
@@ -102,7 +102,7 @@ Stop and restart SillyTavern. Check the server console -- you should see a line 
 2. Go to **Settings > Local REST API** and note the **API port** (default: `27123`) and copy the **API key**
 3. In SillyTavern, go to **Extensions > DeepLore Enhanced**
 4. Enter the port and API key in the connection fields
-5. Click **Test Connection** -- you should see a success message
+5. Click **Test Connection**. You should see a success message
 6. Check **Enable DeepLore Enhanced**
 7. Click **Refresh Index** to pull entries from your vault
 
@@ -162,7 +162,7 @@ After updating the client extension, re-run the installer script (Step 2, Option
 ### Server plugin not loading
 
 - **Check config.yaml:** `enableServerPlugins` must be `true`. This is `false` by default.
-- **Check the folder name:** The plugin folder must be `SillyTavern/plugins/deeplore-enhanced/` with an `index.js` at the root. A common mistake is having a nested folder like `plugins/deeplore-enhanced/server/index.js` -- the `index.js` must be directly inside `deeplore-enhanced/`.
+- **Check the folder name:** The plugin folder must be `SillyTavern/plugins/deeplore-enhanced/` with an `index.js` at the root. A common mistake is having a nested folder like `plugins/deeplore-enhanced/server/index.js`. The `index.js` must be directly inside `deeplore-enhanced/`.
 - **Check the server console:** Look for errors when SillyTavern starts. The plugin should log a message on successful load.
 - **Restart SillyTavern:** Plugins are only loaded at startup. Any changes to the plugin require a full restart.
 
