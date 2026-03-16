@@ -98,6 +98,76 @@ Keep summaries under 600 characters. Focus on *when to select*, not *what to wri
 
 ---
 
+## What Each AI Sees
+
+Your vault entry is used by two different AIs that see very different things. Understanding the difference helps you write better entries and summaries.
+
+### The Selection AI (AI Search manifest)
+
+The selection AI **never sees your full entry**. It sees a compact one-line manifest entry and uses it to decide whether your entry is relevant to the current conversation:
+
+```
+Valen Ashwick (285tok) -> Ashwick Estate, Ironveil Guild, Sera Thornwick, Korrath
+Rogue spellsword and former member of the Ironveil Guild. Select when melee combat,
+dual-wielding, shadow magic, guild politics, or the Ashwick bloodline comes up.
+Close ally of Sera and rival of Korrath.
+---
+```
+
+| Part | Source | Purpose |
+|------|--------|---------|
+| `Valen Ashwick` | Entry title | Identifies the entry |
+| `(285tok)` | Estimated from content length | Helps the AI consider token budget |
+| `-> Ashwick Estate, ...` | Extracted from `[[wikilinks]]` in content | Shows relationships to other entries |
+| Summary text | `summary` frontmatter field | Tells the AI *when* to select this entry |
+
+If an entry has no `summary` field, the content is truncated to ~600 characters instead. This is why writing good summaries matters — the selection AI's only context for your entry is this compact view.
+
+An entry without a summary or wikilinks gets an even simpler manifest line:
+
+```
+Silver Keep (25tok)
+A crumbling fortress on the northern ridge, now home to bandits and bad memories.
+---
+```
+
+### The Writing AI (injected context)
+
+When an entry is selected, the writing AI sees your **full content** wrapped in the injection template (default: `<Title>content</Title>`):
+
+```xml
+<Valen Ashwick>
+# Valen Ashwick
+
+A disgraced spellsword who left the Ironveil Guild after discovering their
+true purpose. Now works as a mercenary, haunted by the magic branded into
+his blood.
+
+[Species: Half-elf | Role: Spellsword, mercenary | Aliases: the Duskblade | ...]
+
+## Background
+Valen grew up on the Ashwick Estate, trained from childhood in both blade
+and spell...
+
+## Relationships
+- Sera Thornwick -- Closest ally...
+- Korrath -- Former Guild partner turned hunter...
+
+## Combat Style
+Valen fights with twin short swords and weaves shadow magic between strikes...
+</Valen Ashwick>
+```
+
+| What's included | What's NOT included |
+|-----------------|---------------------|
+| Everything after the frontmatter `---` | YAML frontmatter (`keys`, `priority`, `requires`, etc.) |
+| Full prose, meta-blocks, headings | The `summary` field (selection AI only) |
+| Wikilink text (as plain text) | Other entries (unless they're also selected) |
+
+The `summary` is for the selection AI. The content is for the writing AI. They serve different purposes — write them accordingly.
+
+---
+
 ## Templates
 
 Every template below is a complete Obsidian note. Copy it into a new file, change the values, and you're done.
