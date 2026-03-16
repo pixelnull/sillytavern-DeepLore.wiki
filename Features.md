@@ -155,6 +155,44 @@ See [[Writing Vault Entries]] for a complete template.
 
 ---
 
+## Refine Keys
+
+Per-entry `refine_keys` in frontmatter. Adds a secondary AND filter on top of primary keyword matching. When set, at least one refine key must also appear in the scan text for the entry to trigger.
+
+**Use case:** Reduce false positives for entries with common primary keywords. For example, a character named "Rose" might have `refine_keys` requiring mention of their faction or role to avoid triggering on every use of the word "rose."
+
+**Example:**
+```yaml
+keys:
+  - Rose
+  - Rose Blackwood
+refine_keys:
+  - guild
+  - spymaster
+  - intelligence
+```
+
+See [[Writing Vault Entries]] for a complete template.
+
+---
+
+## Cascade Links
+
+Per-entry `cascade_links` in frontmatter. When an entry matches, all entries listed in its `cascade_links` are automatically pulled in -- no keyword check needed for the linked entries.
+
+**Use case:** Ensure related entries always travel together. Unlike wikilink recursion (which requires keyword matches), cascade links are unconditional.
+
+**Example:**
+```yaml
+cascade_links: ["Soulbrand Removal", "Ironveil Guild"]
+```
+
+When this entry matches, "Soulbrand Removal" and "Ironveil Guild" are automatically included.
+
+See [[Writing Vault Entries]] for a complete template.
+
+---
+
 ## Per-Entry Injection Position
 
 Entries can override the global injection position via frontmatter:

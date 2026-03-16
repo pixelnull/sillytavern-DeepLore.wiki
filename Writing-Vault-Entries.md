@@ -28,6 +28,9 @@ Every entry needs YAML frontmatter between `---` fences at the top of the file. 
 | `role` | string | *(global setting)* | Override injection role: `system`, `user`, or `assistant`. |
 | `scanDepth` | number | *(global setting)* | Override how many recent messages to scan for this entry's keywords. |
 | `excludeRecursion` | boolean | `false` | If `true`, this entry is skipped during recursive link scanning. |
+| `constant` | boolean | `false` | If `true`, this entry is always injected regardless of keywords or AI. Alternative to the `#lorebook-always` tag. |
+| `refine_keys` | array | `[]` | Secondary keywords. If set, at least one refine key must **also** match (alongside a primary `keys` match) for the entry to trigger. Acts as an AND filter to reduce false positives. |
+| `cascade_links` | array | `[]` | Entry titles to automatically pull in when this entry matches. Unlike wikilink recursion, cascade links are pulled unconditionally (no keyword check needed). |
 | `cooldown` | number | *(none)* | After triggering, skip this entry for N generations. |
 | `warmup` | number | *(none)* | Require the keyword to appear in N separate messages before first trigger. |
 
@@ -659,6 +662,101 @@ The northern coast of Greymarch is defined by its weather. Fog rolls in from the
 
 Locals don't comment on the weather unless it's unusually clear. Sunshine is suspicious.
 ```
+
+---
+
+### 13. Refine Keys (Secondary Keyword Filter)
+
+`refine_keys` adds a secondary AND filter on top of primary keywords. When set, a primary `keys` match alone isn't enough -- at least one refine key must **also** appear in the scan text. This reduces false positives for entries with common keywords.
+
+```markdown
+---
+tags:
+  - lorebook
+keys:
+  - Ironveil Guild
+  - the Guild
+  - Ironveil
+
+# Primary keys match broadly. Refine keys ensure the conversation
+# is actually about Guild *operations*, not just a passing mention.
+refine_keys:
+  - contract
+  - mission
+  - recruitment
+  - branded
+  - cell
+  - hunters
+
+priority: 40
+summary: "Ironveil Guild operational details. Select when Guild missions, contracts, cell structure, or hunter operations come up."
+---
+
+# Ironveil Guild Operations
+
+Detailed operational procedures for the Guild...
+```
+
+**How it works:** If "the Guild" appears in chat (primary match), the entry only triggers if at least one of `contract`, `mission`, `recruitment`, etc. also appears. Without refine keys, every mention of "the Guild" would pull this entry in.
+
+---
+
+### 14. Cascade Links (Auto-Pull Related Entries)
+
+`cascade_links` automatically pulls in other entries when the parent entry matches -- no keyword check needed for the linked entries. Unlike wikilink recursion (which scans for keywords), cascade links are unconditional.
+
+```markdown
+---
+tags:
+  - lorebook
+keys:
+  - Soulbrand
+  - soul brand
+  - branded
+
+priority: 35
+
+# When the Soulbrand entry matches, automatically pull in
+# the removal procedure entry too -- they're always relevant together.
+cascade_links: ["Soulbrand Removal", "Ironveil Guild"]
+
+summary: "Magical branding ritual used by the Ironveil Guild. Select when the brand, soul magic, or forced servitude comes up."
+---
+
+# The Soulbrand
+
+A ritual binding developed by the [[Ironveil Guild]]...
+```
+
+**Use cases:**
+- Lore mechanics that always travel together (e.g., a blood bond entry cascading to the feeding mechanics entry)
+- Locations with sub-locations (e.g., a fortress cascading to its dungeon and armory)
+- Characters with dedicated lore entries (e.g., a character cascading to their unique ability entry)
+
+---
+
+### 15. Constant via Frontmatter
+
+In addition to the `#lorebook-always` tag, you can make an entry constant by setting `constant: true` in frontmatter. Both methods are equivalent.
+
+```markdown
+---
+tags:
+  - lorebook
+
+# This entry is always injected, same as adding the lorebook-always tag.
+constant: true
+priority: 10
+---
+
+# World Rules
+
+Core rules that should always be present in context...
+```
+
+**When to use which:**
+- `#lorebook-always` tag: Quick, visible at a glance in Obsidian's tag system
+- `constant: true` field: Useful when you want to keep the tags array clean or when programmatically managing entries
 
 ---
 
