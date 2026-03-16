@@ -83,9 +83,16 @@ Complete reference for every DeepLore Enhanced setting, organized by section.
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
 | **Enable Session Scribe** | Off | Toggle | Auto-summarize sessions to your Obsidian vault. See [[Features#Session Scribe]]. |
-| **Auto-Scribe Every N Messages** | `5` | 1-50 | Number of AI messages between automatic summaries. |
+| **Auto-Scribe Every N Messages** | `5` | 1-50 | Number of new messages (tracked by chat position) between automatic summaries. |
 | **Session Folder** | `Sessions` | Text | Vault folder where session notes are saved. Created if it doesn't exist. |
-| **Custom Summary Prompt** | (none) | Text | Override the default summary prompt. Default summarizes events, character changes, and plot developments as bullet points. |
+| **Connection** | SillyTavern | Radio | `SillyTavern` (active connection), `Connection Profile` (saved profile), or `Custom Proxy`. |
+| **Connection Profile** | (none) | Select | Connection Manager profile for summaries. Only shown in Profile mode. |
+| **Proxy URL** | `http://localhost:42069` | Text | Proxy server URL. Only shown in Proxy mode. |
+| **Model Override** | (none) | Text | Override the model used for summaries. Only shown in Profile/Proxy modes. |
+| **Max Response Tokens** | `1024` | 256-4096 | Maximum tokens for the summary response. Only shown in Profile/Proxy modes. |
+| **Timeout (ms)** | `30000` | 5000-60000 | Request timeout for summary generation. Only shown in Profile/Proxy modes. |
+| **Messages to Include** | `20` | 5-100 | Number of recent chat messages included as context for the summary. |
+| **Custom Summary Prompt** | (none) | Text | Override the default summary prompt. Default covers events, character dynamics, revelations, and state changes. |
 
 ## Index & Cache
 

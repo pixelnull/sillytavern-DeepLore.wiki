@@ -27,22 +27,29 @@ Adds a book icon button to each AI message's action bar. Click it to see which v
 Automatically summarizes your roleplay sessions and writes them as timestamped markdown notes to your Obsidian vault.
 
 **How it works:**
-1. After every N AI messages (configurable), Scribe generates a summary using your AI connection
+1. Tracks actual chat position — after every N new messages (configurable), Scribe generates a summary
 2. The summary is written as a markdown file to the configured Session Folder in your vault
 3. Notes include frontmatter with timestamp, character name, and chat ID
+4. Each summary builds on the previous one — the prior note is fed as context so the AI doesn't repeat itself
 
 **On-demand:** Use `/dle-scribe` to write a summary at any time. Optionally pass a focus topic: `/dle-scribe What happened during the trial?`
+
+**Connection options:**
+- **SillyTavern** (default): Uses your active AI connection via generateQuietPrompt
+- **Connection Profile**: Use any saved Connection Manager profile — lets you route summaries through a different model/provider
+- **Custom Proxy**: Use a separate proxy server (claude-code-proxy or compatible Anthropic Messages API endpoint)
 
 **Setup:**
 1. Enable "Enable Session Scribe" in [[Settings Reference|Session Scribe settings]]
 2. Set the auto-scribe interval (every N messages)
 3. Set the Session Folder (default: `Sessions`)
-4. Optionally customize the summary prompt
+4. Choose a connection mode (SillyTavern, Connection Profile, or Custom Proxy)
+5. Optionally customize the summary prompt and message window depth
 
 **Notes:**
 - Requires the server plugin to be installed (it handles writing to the vault)
-- Uses your current AI connection (same as AI Search)
-- Default prompt summarizes events, character changes, and plot developments as bullet points
+- Default prompt covers events, character dynamics, revelations, and state changes in past tense
+- Configurable message window (default: 20 messages) and response token limit (default: 1024)
 
 ---
 

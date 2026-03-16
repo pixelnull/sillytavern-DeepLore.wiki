@@ -44,10 +44,10 @@ Write a session summary note to your Obsidian vault on demand.
 - `/dle-scribe What happened with the sword?` Summarize with a specific focus topic
 
 **Notes:**
-- Requires Session Scribe to be enabled in settings
+- Works on-demand without needing Session Scribe enabled in settings
 - Writes a timestamped markdown note to the configured Session Folder
-- Uses your current AI connection to generate the summary
-- Also triggers automatically every N AI messages when auto-scribe is enabled
+- Uses the configured Scribe connection (SillyTavern, Connection Profile, or Custom Proxy)
+- Auto-scribe also triggers every N messages when enabled (tracks actual chat position)
 
 ---
 
