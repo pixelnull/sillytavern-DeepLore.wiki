@@ -133,12 +133,10 @@ A crumbling fortress on the northern ridge, now home to bandits and bad memories
 
 ### The Writing AI (injected context)
 
-When an entry is selected, the writing AI sees your **full content** wrapped in the injection template (default: `<Title>content</Title>`):
+When an entry is selected, the writing AI sees your **cleaned content** wrapped in the injection template (default: `<Title>content</Title>`). Several things are automatically stripped before injection:
 
 ```xml
 <Valen Ashwick>
-# Valen Ashwick
-
 A disgraced spellsword who left the Ironveil Guild after discovering their
 true purpose. Now works as a mercenary, haunted by the magic branded into
 his blood.
@@ -158,11 +156,57 @@ Valen fights with twin short swords and weaves shadow magic between strikes...
 </Valen Ashwick>
 ```
 
+Notice what changed compared to the raw Obsidian note:
+- The **first H1 heading** (`# Valen Ashwick`) is stripped — it's redundant with the XML wrapper title
+- **Wikilinks** are converted to plain text: `[[Sera Thornwick]]` → `Sera Thornwick`, `[[Link|Display]]` → `Display`
+- **HTML div tags** are stripped (the content inside is kept, so meta-blocks still work)
+- **Image embeds** (`![[image.png]]`, `![alt](url)`) are removed
+- **Obsidian comments** (`%%...%%`) are removed
+
 | What's included | What's NOT included |
 |-----------------|---------------------|
-| Everything after the frontmatter `---` | YAML frontmatter (`keys`, `priority`, `requires`, etc.) |
-| Full prose, meta-blocks, headings | The `summary` field (selection AI only) |
-| Wikilink text (as plain text) | Other entries (unless they're also selected) |
+| Everything after the frontmatter `---` | YAML frontmatter (`keys`, `priority`, `summary`, `requires`, etc.) |
+| Full prose, meta-blocks, all headings except H1 | The first H1 heading (used as title in the XML wrapper) |
+| Wikilink text (converted to plain text) | Wikilink brackets and image embeds |
+| Content outside exclusion zones | `%%deeplore-exclude%%` regions (see below) |
+
+### Hiding Content from the Writing AI
+
+You can put information in your vault entries that **never reaches the writing AI**. This is useful for author notes, organizational metadata, or reference material you want in Obsidian but not in the prompt.
+
+**Obsidian comments (`%%...%%`):** Anything between double-percent markers is stripped. Obsidian also hides these in reading mode, so they work as true hidden comments.
+
+```markdown
+## Background
+
+Valen grew up on the Ashwick Estate, trained from childhood.
+
+%%
+Author note: This backstory contradicts the timeline in Chapter 3.
+Need to reconcile before the next arc.
+%%
+
+He joined the Ironveil Guild at 19.
+```
+
+**Exclusion zones (`%%deeplore-exclude%%...%%/deeplore-exclude%%`):** For larger blocks you want visible in Obsidian's edit mode but hidden from the writing AI. These are stripped before any other processing.
+
+```markdown
+## Relationships
+
+- **Sera Thornwick** -- Closest ally. She helped him escape the Guild.
+
+%%deeplore-exclude%%
+### Relationship Tracker (OOC)
+- Sera: Trust 8/10, growing romantic tension
+- Korrath: Nemesis, but conflicted
+- Guild: Active hostility
+%%/deeplore-exclude%%
+
+- **Korrath** -- Former Guild partner turned hunter.
+```
+
+Both methods are also invisible to the selection AI's manifest (summaries and content truncation happen after cleaning).
 
 The `summary` is for the selection AI. The content is for the writing AI. They serve different purposes — write them accordingly.
 
