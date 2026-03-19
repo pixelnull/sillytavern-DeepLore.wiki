@@ -92,7 +92,7 @@ Summary of the next entry.
 
 The manifest also includes a header that tells the AI:
 - How many candidate entries are in the manifest
-- Total number of non-constant entries in the vault
+- Total number of non-constant selectable entries from the candidate pool (in two-stage mode this is the keyword-matched count, not the full vault count)
 - How many entries are always included (constants) and their token cost
 - Token budget (if not unlimited)
 
@@ -183,7 +183,7 @@ The AI Search section of the settings panel displays session statistics:
 - **Input Tokens:** Estimated total input tokens sent (proxy mode only; profile mode does not report usage)
 - **Output Tokens:** Estimated total output tokens received (proxy mode only)
 
-These stats reset on page refresh.
+These stats are **session-scoped** — they accumulate across chat switches and reset only on page refresh. This is intentional: they track your total AI search usage for the browser session, not per-chat.
 
 ---
 

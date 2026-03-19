@@ -105,7 +105,7 @@ After selection, entries with `requires` and `excludes` fields are evaluated:
 ### Budget & Formatting
 1. Sort remaining entries by priority (lower number first)
 2. Apply Max Entries cap (if Unlimited Entries is off)
-3. Apply Token Budget cap (if Unlimited Token Budget is off). Entries are added in priority order until budget is reached.
+3. Apply Token Budget cap (if Unlimited Token Budget is off). Entries are added in priority order until budget is reached. **Note:** The first entry always bypasses the budget check so that results are never empty — if the highest-priority entry exceeds the budget, it is still injected (a debug warning is logged when Debug Mode is on).
 4. Format each entry using the Injection Template (`{{title}}` and `{{content}}` macros)
 5. Group entries by their effective injection position (global default or per-entry override)
 
