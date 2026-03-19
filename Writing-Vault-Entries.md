@@ -32,7 +32,8 @@ Every entry needs YAML frontmatter between `---` fences at the top of the file. 
 | `refine_keys` | array | `[]` | Secondary keywords. If set, at least one refine key must **also** match (alongside a primary `keys` match) for the entry to trigger. Acts as an AND filter to reduce false positives. |
 | `cascade_links` | array | `[]` | Entry titles to automatically pull in when this entry matches. Unlike wikilink recursion, cascade links are pulled unconditionally (no keyword check needed). |
 | `cooldown` | number | *(none)* | After triggering, skip this entry for N generations. |
-| `warmup` | number | *(none)* | Require the keyword to appear in N separate messages before first trigger. |
+| `warmup` | number | *(none)* | Require the keyword to appear N or more times in the scan text before triggering. |
+| `probability` | number | *(none)* | Chance of triggering when matched (0.0-1.0). Omit or set to 1.0 for always trigger. |
 
 ### Priority Guidelines
 
