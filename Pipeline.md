@@ -81,13 +81,14 @@ Before matching, the pipeline checks if the cached vault index is stale (based o
    - Entries with per-entry `scanDepth` use their own message window
    - If `refine_keys` is set, at least one refine key must also match (AND filter)
 3. **Warmup check**: If entry has `warmup: N`, count keyword occurrences; skip if below threshold
-4. **Cooldown check**: If entry is in cooldown, skip it
-5. **Re-injection cooldown**: If entry was injected within N generations, skip it
-6. **Recursive scanning**: If enabled, scan matched entries' content for keywords that trigger more entries. Repeats up to Max Recursion Steps. Entries with `excludeRecursion: true` are skipped.
-7. **Cascade links**: If matched entries have `cascade_links`, the listed entries are unconditionally pulled in (no keyword check)
-8. **Active Character Boost**: If enabled, auto-match the active character's entry by name/keyword even if not mentioned in chat
-9. **Constants**: Entries tagged `#lorebook-always` or with `constant: true` are always included regardless of keywords
-9. **Bootstrap**: If chat is below New Chat Threshold, `#lorebook-bootstrap` entries are force-included
+4. **Probability check**: If entry has `probability: N` (0.0-1.0), roll a random number; skip if roll exceeds probability
+5. **Cooldown check**: If entry is in cooldown, skip it
+6. **Re-injection cooldown**: If entry was injected within N generations, skip it
+7. **Recursive scanning**: If enabled, scan matched entries' content for keywords that trigger more entries. Repeats up to Max Recursion Steps. Entries with `excludeRecursion: true` are skipped.
+8. **Cascade links**: If matched entries have `cascade_links`, the listed entries are unconditionally pulled in (no keyword check)
+9. **Active Character Boost**: If enabled, auto-match the active character's entry by name/keyword even if not mentioned in chat
+10. **Constants**: Entries tagged `#lorebook-always` or with `constant: true` are always included regardless of keywords
+11. **Bootstrap**: If chat is below New Chat Threshold, `#lorebook-bootstrap` entries are force-included
 
 ### AI Search
 See [[AI Search]] for full details. In brief:
@@ -101,6 +102,9 @@ After selection, entries with `requires` and `excludes` fields are evaluated:
 - **requires:** ALL listed entry titles must be in the matched set, or this entry is removed
 - **excludes:** If ANY listed entry title is in the matched set, this entry is removed
 - Resolution is **iterative**. Removing one entry can cascade to remove others that require it.
+
+### Injection Deduplication
+If enabled, entries that were injected in recent generations (within the lookback depth) are stripped before formatting. Constants are exempt. Injection history is tracked per-chat in `chat_metadata.deeplore_injection_log`.
 
 ### Budget & Formatting
 1. Sort remaining entries by priority (lower number first)
