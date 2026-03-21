@@ -46,13 +46,15 @@ Stop and restart SillyTavern to load the new extension.
 
 ## First-Time Setup
 
+> **Quick alternative:** Run `/dle-setup` in the SillyTavern chat input to use the guided setup wizard. It walks through Obsidian vault connection, tag configuration, and search mode selection. Note: AI search connection (profile or proxy) must still be configured separately in the settings panel.
+
 ### Obsidian Connection
 
 1. In Obsidian, open **Settings > Community Plugins** and install/enable **Local REST API**
 2. Go to **Settings > Local REST API** and note the **API port** (default: `27123`) and copy the **API key**
 3. In SillyTavern, go to **Extensions > DeepLore Enhanced**
 4. Enter the port and API key in the connection fields
-5. Click **Test Connection**. You should see a success message
+5. Click **Test All**. You should see a success message
 6. Check **Enable DeepLore Enhanced**
 7. Click **Refresh Index** to pull entries from your vault
 
@@ -79,7 +81,7 @@ This uses an existing SillyTavern API connection with no extra software.
 This routes AI requests through an external proxy server via SillyTavern's built-in CORS proxy.
 
 1. Install and start [claude-code-proxy](https://github.com/horselock/claude-code-proxy) (defaults to `http://localhost:42069`)
-2. **Enable the CORS proxy:** Open `SillyTavern/config.yaml` and set `enableCorsProxy: true`, then restart SillyTavern. (Alternatively, install the optional server plugin from the `server/` folder — it auto-enables this setting.)
+2. **Enable the CORS proxy:** Open `SillyTavern/config.yaml` and set `enableCorsProxy: true`, then restart SillyTavern.
 3. In DLE settings, scroll down to **AI Search**
 4. Check **Enable AI Search**
 5. Set connection mode to **Custom Proxy**

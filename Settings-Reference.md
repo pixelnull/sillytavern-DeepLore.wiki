@@ -32,6 +32,12 @@ DeepLore Enhanced supports multiple Obsidian vaults. Each vault has its own name
 | **Bootstrap Tag** | `lorebook-bootstrap` | Tag for entries that force-inject when chat is short, then become regular entries. See [[Features#New Chat Features]]. |
 | **New Chat Threshold** | `3` | 1-20. Message count below which seed context is sent and bootstrap entries are force-injected. |
 
+## Search Mode
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Search Mode** | Keyword Only | Dropdown. **Keyword Only**: keywords-only matching (no AI). **Two-Stage**: keywords pre-filter, then AI selects. **AI Only**: entire vault sent to AI. See [[AI Search]]. |
+
 ## Matching & Budget
 
 | Setting | Default | Range | Description |
@@ -40,15 +46,17 @@ DeepLore Enhanced supports multiple Obsidian vaults. Each vault has its own name
 | **Case Sensitive** | Off | Toggle | When on, keyword matching respects case (`Eris` won't match `eris`). |
 | **Match Whole Words** | Off | Toggle | When on, keywords use word boundaries (`war` won't match `warning`). |
 | **Active Character Boost** | Off | Toggle | Auto-match the active character's vault entry by name or keyword, even if not mentioned in chat. See [[Features#Active Character Boost]]. |
+| **Fuzzy Search (BM25)** | Off | Toggle | Supplement keyword matching with BM25/TF-IDF scoring. Helps find entries with partial or approximate keyword matches. Built during index build. |
 | **Recursive Scanning** | Off | Toggle | After initial matches, scan matched entries' content for keywords that trigger more entries. |
 | **Max Recursion Steps** | `3` | 1-10 | Maximum recursive scan passes. Each pass scans newly matched entries for more triggers. |
 | **Re-injection Cooldown** | `0` | 0-50 | Skip re-injecting an entry for N generations after last injection. 0 = disabled. Constants are exempt. |
+| **Optimize Keys Mode** | `keyword-only` | Dropdown | Controls keyword optimization strategy. `keyword-only` uses only the entry's defined keys; `two-stage` uses keys plus content analysis for better matching. |
 | **Strip Duplicate Injections** | Off | Toggle | Skip re-injecting entries that were already injected in recent generations. Tracked per-chat. Constants are exempt. |
 | **Lookback Depth** | `2` | 1-10 | Number of previous generations to check for already-injected entries (when Strip Duplicate Injections is on). Higher = more aggressive deduplication. |
-| **Unlimited Entries** | On | Toggle | Remove the cap on how many entries can be injected per generation. |
+| **Unlimited Entries** | Off | Toggle | Remove the cap on how many entries can be injected per generation. |
 | **Max Entries** | `10` | 1-100 | Maximum entries to inject (when Unlimited Entries is off). Sorted by priority. |
-| **Unlimited Token Budget** | On | Toggle | Remove the token budget cap. A warning toast appears if injected lore exceeds 20% of context. |
-| **Token Budget** | `2048` | 100-100000 | Maximum total tokens to inject (when Unlimited Token Budget is off). Entries added in priority order until budget is reached. |
+| **Unlimited Token Budget** | Off | Toggle | Remove the token budget cap. A warning toast appears if injected lore exceeds 20% of context. |
+| **Token Budget** | `3072` | 100-100000 | Maximum total tokens to inject (when Unlimited Token Budget is off). Entries added in priority order until budget is reached. |
 
 ## Injection
 
@@ -73,26 +81,16 @@ DeepLore Enhanced supports multiple Obsidian vaults. Each vault has its own name
 
 > Deep links use the vault connection name to build Obsidian URIs. Set vault names in Vault Connections to match your Obsidian vault names exactly.
 
-## AI-Powered Features
-
-AI Notebook, Session Scribe, and Auto Lorebook are grouped under one collapsible drawer in settings.
-
-### AI Notebook
+## Author's Notebook
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Enable AI Notebook** | Off | Enable a persistent per-chat scratchpad that is injected into every generation. Edit via `/dle-notebook` or the Open Notebook button. See [[Features#AI Notebook]]. |
+| **Enable Author's Notebook** | Off | Enable a persistent per-chat scratchpad that is injected into every generation. Edit via `/dle-notebook` or the Open Notebook button. See [[Features#Author's Notebook]]. |
 | **Notebook Injection Position** | In-chat | Where to inject the notebook. Same options as main injection: Before Main Prompt, After Main Prompt, or In-chat @ Depth. |
 | **Notebook Injection Depth** | `4` | 0-9999. Chat depth for in-chat notebook injection. |
 | **Notebook Injection Role** | System | Message role for in-chat notebook injection: System, User, or Assistant. |
 
 **Open Notebook** button opens the notebook editor for the current chat.
-
-## Search Mode
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Search Mode** | Keyword Only | Dropdown. **Keyword Only**: keywords-only matching (no AI). **Two-Stage**: keywords pre-filter, then AI selects. **AI Only**: entire vault sent to AI. See [[AI Search]]. |
 
 ## AI Search
 
@@ -110,10 +108,15 @@ Visible when Search Mode is Two-Stage or AI Only.
 | **Manifest Summary Length** | `600` | 100-1000 | Max characters for entry summaries in the manifest. Only for entries without a `summary` field. |
 | **System Prompt Override** | (none) | Text | Custom system prompt for AI selection. Leave empty for default. Supports `{{maxEntries}}` placeholder. |
 | **Prepend "You are Claude Code"** | On | Toggle | (Proxy mode only, under Show Advanced) Prepend `You are Claude Code.` to the AI system prompt. Disable if using a non-Claude model via proxy. |
+| **Scribe-Informed Retrieval** | Off | Toggle | Feed the Session Scribe's latest summary into the AI search context for better entry selection. See [[Features#Scribe-Informed Retrieval]]. |
 
 **Test AI Search** button tests the AI connection. **Preview AI Prompt** button shows the full prompt that would be sent.
 
 **AI Stats** shows session usage: AI calls, cache hits, estimated input/output tokens.
+
+## AI-Powered Features
+
+Session Scribe and Auto Lorebook are grouped under one collapsible drawer in settings.
 
 ### Session Scribe
 
@@ -144,7 +147,15 @@ Visible when Search Mode is Two-Stage or AI Only.
 | **Model** | (none) | Text | Model override for suggestions. |
 | **Max Tokens** | `2048` | 256-4096 | Maximum tokens for the suggestion response. |
 
-Use `/dle-suggest` to trigger on-demand at any time.
+Use `/dle-newlore` to trigger on-demand at any time.
+
+## Entry Decay
+
+| Setting | Default | Range | Description |
+|---------|---------|-------|-------------|
+| **Enable Entry Decay** | Off | Toggle | Track entry freshness and adjust AI manifest priorities. Stale entries get a boost; frequently injected entries get a penalty. See [[Features#Entry Decay & Freshness]]. |
+| **Staleness Boost Threshold** | `5` | 2-20 | Generations without injection before an entry gets a freshness boost in the AI manifest. |
+| **Frequency Penalty Threshold** | `2` | 2-10 | Total injection count (from analytics) before an entry gets a frequency penalty in the AI manifest. |
 
 ## Index & Cache
 
@@ -156,7 +167,7 @@ Use `/dle-suggest` to trigger on-demand at any time.
 
 **Refresh Index** button clears the cache and re-fetches all entries. **Test Match** button simulates a generation to show which entries would match.
 
-> **Show Advanced toggles:** Several sections have "Show Advanced" toggles that reveal power-user settings. These toggles persist across sessions. Settings behind advanced toggles include: seed/bootstrap tags, case sensitivity, whole word matching, recursive scanning, re-injection cooldown, deduplication, injection template, WI scan, AI manifest summary length, system prompt override, Claude Code prefix, cache TTL, sync interval, and sync toasts.
+> **Show Advanced toggles:** Several sections have "Show Advanced" toggles that reveal power-user settings. These toggles persist across sessions. Settings behind advanced toggles include: seed/bootstrap tags, case sensitivity, whole word matching, fuzzy search (BM25), recursive scanning, re-injection cooldown, optimize keys mode, deduplication, injection template, WI scan, AI manifest summary length, system prompt override, Claude Code prefix, cache TTL, sync interval, and sync toasts.
 
 ## Advanced
 
@@ -164,3 +175,15 @@ Use `/dle-suggest` to trigger on-demand at any time.
 |---------|---------|-------|-------------|
 | **Review Response Tokens** | `0` | 0-100000 | Token limit for `/dle-review` responses. 0 = auto (uses your connection profile's Max Response Length). |
 | **Debug Mode** | Off | Toggle | Log detailed match info to browser console (F12). Shows keyword matches, AI results, gating, token counts, injection details. |
+
+## Automatic Features (No Settings)
+
+These features work automatically with no configuration:
+
+- **Circuit Breaker:** Obsidian connection uses a circuit breaker pattern (closed/open/half-open) with exponential backoff (2s-15s). Prevents hammering a down server. Resets automatically when a call succeeds.
+- **IndexedDB Persistent Cache:** Parsed vault index is saved to IndexedDB after every successful build. On page load, hydrates instantly from cache, then validates in background. No settings to configure.
+- **Reuse Sync:** Auto-sync fetches all file contents but skips re-parsing/tokenizing unchanged entries (detected by content hash). Falls back to full rebuild automatically.
+- **Hierarchical Manifest Clustering:** For vaults with 40+ entries and 4+ categories, automatically uses two-call AI approach for better scaling.
+- **Sliding Window AI Cache:** AI search cache tracks manifest and chat hashes separately for smarter cache reuse.
+- **Confidence-Gated Budget:** AI search over-requests entries (2x), sorts by confidence tier before budget cap.
+- **Prompt Cache Optimization:** In proxy mode, manifest is placed first with cache_control breakpoints for Anthropic prompt caching.

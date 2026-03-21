@@ -4,6 +4,11 @@ DeepLore Enhanced registers several slash commands in SillyTavern. Type them in 
 
 ## Commands
 
+### `/dle-help`
+Show a quick-reference list of all DeepLore Enhanced slash commands with brief descriptions. Organized by category (diagnostics, AI features, per-chat overrides, contextual gating).
+
+---
+
 ### `/dle-refresh`
 Force rebuild the vault index cache. Re-fetches all entries from Obsidian regardless of Cache TTL.
 
@@ -39,9 +44,9 @@ Open a searchable, filterable popup of all indexed entries.
 ---
 
 ### `/dle-notebook`
-Open the AI Notebook editor for the current chat.
+Open the Author's Notebook editor for the current chat.
 
-**When to use:** Edit the persistent per-chat scratchpad. Content is injected into every generation when AI Notebook is enabled. See [[Features#AI Notebook]].
+**When to use:** Edit the persistent per-chat scratchpad. Content is injected into every generation when Author's Notebook is enabled. See [[Features#Author's Notebook]].
 
 ---
 
@@ -88,7 +93,7 @@ Show all session notes from the configured scribe folder in a browsable popup.
 
 ---
 
-### `/dle-suggest`
+### `/dle-newlore` (alias: `/dle-suggest`)
 AI analyzes the current chat for characters, locations, items, concepts, or events that are mentioned but don't have an existing lorebook entry, then suggests new entries.
 
 **Shows:**
@@ -100,6 +105,7 @@ AI analyzes the current chat for characters, locations, items, concepts, or even
 - Works on-demand without needing Auto Lorebook enabled
 - Filters out entries that already exist (case-insensitive)
 - Uses the Auto Lorebook connection settings (SillyTavern, Profile, or Proxy)
+- `/dle-suggest` is a backwards-compatible alias for this command
 
 ---
 
@@ -180,22 +186,101 @@ Show a detailed trace of the last generation pipeline in a popup.
 
 **When to use:** To debug why certain entries were or weren't injected in the last generation. See [[Pipeline]] for how the pipeline works.
 
+---
+
+### `/dle-pin <entry name>`
+Pin an entry to always inject in the current chat, regardless of keywords or AI selection. Stored in `chat_metadata.deeplore_pins`.
+
+---
+
+### `/dle-unpin <entry name>`
+Remove a pin from the current chat.
+
+---
+
+### `/dle-block <entry name>`
+Block an entry from injecting in the current chat. Stored in `chat_metadata.deeplore_blocks`.
+
+---
+
+### `/dle-unblock <entry name>`
+Remove a block from the current chat.
+
+---
+
+### `/dle-pins`
+Show all pinned and blocked entries for the current chat. See [[Features#Per-Chat Pin/Block]].
+
+---
+
+### `/dle-set-era [era]`
+Set the active era for contextual gating (e.g., `/dle-set-era pre-war`). Entries with a matching `era` frontmatter field are included; others with a non-matching `era` are filtered out. **With no argument:** opens a browse-and-select popup showing all era values found in the vault, with entry counts for each. Select a value or clear the filter from the popup.
+
+---
+
+### `/dle-set-location [location]`
+Set the active location for contextual gating (e.g., `/dle-set-location The Docks`). **With no argument:** opens a browse-and-select popup showing all location values in the vault with entry counts.
+
+---
+
+### `/dle-set-scene [scene type]`
+Set the active scene type for contextual gating (e.g., `/dle-set-scene combat`). **With no argument:** opens a browse-and-select popup showing all scene type values in the vault with entry counts.
+
+---
+
+### `/dle-set-characters <names>`
+Set the present characters for contextual gating (e.g., `/dle-set-characters Valen, Sera`). Comma-separated list. Clear with no argument.
+
+---
+
+### `/dle-context-state`
+Show the current contextual gating state (active era, location, scene type, present characters). See [[Features#Contextual Gating]].
+
+---
+
+### `/dle-setup`
+Run the first-time setup wizard. Walks through Obsidian vault connection, tag configuration, and search mode selection. AI search connection (profile or proxy) must be configured separately in the settings panel. See [[Installation]].
+
+---
+
+### `/dle-summarize`
+Generate AI summaries for entries that lack a `summary` field. Summaries are written directly to each entry's frontmatter in Obsidian. See [[Features#Auto-Summary Generation]].
+
+---
+
+### `/dle-import`
+Import SillyTavern World Info JSON into the vault. Opens a popup where you paste your WI JSON and choose a target folder. Handles WI exports, V2 character cards, and entry arrays. See [[Features#ST Lorebook Import Bridge]].
+
 ## Quick Reference
 
 | Command | Description |
 |---------|-------------|
+| `/dle-help` | Quick reference of all commands |
 | `/dle-refresh` | Force re-index vault |
 | `/dle-status` | Show connection and index status |
 | `/dle-context` | Preview what would be injected now |
 | `/dle-browse` | Browse all indexed entries |
-| `/dle-notebook` | Open AI Notebook editor |
+| `/dle-notebook` | Open Author's Notebook editor |
 | `/dle-review [question]` | Send vault to AI for review |
 | `/dle-scribe [focus]` | Write session note to Obsidian |
 | `/dle-scribe-history` | View all session notes |
-| `/dle-suggest` | AI suggests new lorebook entries |
+| `/dle-newlore` (`/dle-suggest`) | AI suggests new lorebook entries |
 | `/dle-optimize-keys <name>` | AI optimizes entry keywords |
 | `/dle-simulate` | Replay chat showing entry activation |
 | `/dle-graph` | Visualize entry relationships |
 | `/dle-analytics` | Entry usage statistics |
 | `/dle-health` | Audit entries for issues (30+ checks) |
 | `/dle-inspect` | Show last pipeline trace |
+| `/dle-pin <name>` | Pin entry to always inject in this chat |
+| `/dle-unpin <name>` | Remove a pin |
+| `/dle-block <name>` | Block entry from injecting in this chat |
+| `/dle-unblock <name>` | Remove a block |
+| `/dle-pins` | Show all pins and blocks |
+| `/dle-set-era <era>` | Set active era for contextual gating |
+| `/dle-set-location <loc>` | Set active location |
+| `/dle-set-scene <type>` | Set active scene type |
+| `/dle-set-characters <names>` | Set present characters |
+| `/dle-context-state` | Show contextual gating state |
+| `/dle-setup` | Run setup wizard |
+| `/dle-summarize` | Generate AI summaries for entries |
+| `/dle-import` | Import ST World Info JSON |
