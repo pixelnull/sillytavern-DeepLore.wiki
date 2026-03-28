@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixelnull/sillytavern-DeepLore-Enhanced/staging/docs/icon-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pixelnull/sillytavern-DeepLore-Enhanced/staging/docs/icon-light.svg">
+    <img alt="DeepLore Enhanced" src="https://raw.githubusercontent.com/pixelnull/sillytavern-DeepLore-Enhanced/staging/docs/icon-light.svg" width="96">
+  </picture>
+</p>
+
 # DeepLore Enhanced
 
 **AI-Powered Obsidian Vault Lorebook for SillyTavern**
