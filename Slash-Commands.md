@@ -267,6 +267,25 @@ Show the current contextual gating state, including all active gating fields (bo
 
 ---
 
+### `/dle-cache-info`
+View vault cache status, size, and browser storage usage.
+
+**Shows:**
+- Number of cached entries and cache age
+- Browser storage estimate (used/quota)
+- Option to clear the cache
+
+**When to use:** Troubleshoot cache issues or check how much browser storage DLE is using.
+
+---
+
+### `/dle-clear-all-context` (alias: `/dle-reset-context`)
+Clear all active gating context fields at once — era, location, scene type, character, and any custom fields.
+
+**When to use:** Quick reset between scenes or arcs instead of clearing each field individually.
+
+---
+
 ### `/dle-setup`
 Run the first-time setup wizard. Walks through Obsidian vault connection, tag configuration, and search mode selection. AI search connection (profile or proxy) must be configured separately in the settings panel. See [[Installation]].
 
@@ -285,10 +304,10 @@ Import SillyTavern World Info JSON into the vault. Opens a popup where you paste
 | Command | Description |
 |---------|-------------|
 | `/dle-help` | Quick reference of all commands |
-| `/dle-refresh` | Force re-index vault |
+| `/dle-refresh` (`/dle-r`) | Force re-index vault |
 | `/dle-status` | Show connection and index status |
 | `/dle-why` (`/dle-context`) | Preview what would be injected now |
-| `/dle-browse` | Browse all indexed entries |
+| `/dle-browse` (`/dle-b`) | Browse all indexed entries |
 | `/dle-notebook` | Open Author's Notebook editor |
 | `/dle-ai-notepad [clear]` | View or clear AI session notes |
 | `/dle-review [question]` | Send vault to AI for review |
@@ -297,10 +316,10 @@ Import SillyTavern World Info JSON into the vault. Opens a popup where you paste
 | `/dle-newlore` (`/dle-suggest`) | AI suggests new lorebook entries |
 | `/dle-optimize-keys <name>` | AI optimizes entry keywords |
 | `/dle-simulate` | Replay chat showing entry activation |
-| `/dle-graph` | Visualize entry relationships |
+| `/dle-graph` (`/dle-g`) | Visualize entry relationships |
 | `/dle-analytics` | Entry usage statistics |
-| `/dle-health` | Audit entries for issues (30+ checks) |
-| `/dle-inspect` | Show last pipeline trace |
+| `/dle-health` (`/dle-h`) | Audit entries for issues (30+ checks) |
+| `/dle-inspect` (`/dle-i`) | Show last pipeline trace |
 | `/dle-pin <name>` | Pin entry to always inject in this chat |
 | `/dle-unpin <name>` | Remove a pin |
 | `/dle-block <name>` | Block entry from injecting in this chat |
@@ -313,6 +332,8 @@ Import SillyTavern World Info JSON into the vault. Opens a popup where you paste
 | `/dle-set-scene <type>` | Alias: set active scene type |
 | `/dle-set-characters <names>` | Alias: set present characters |
 | `/dle-context-state` | Show all active gating fields |
+| `/dle-cache-info` | View vault cache status and storage |
+| `/dle-clear-all-context` (`/dle-reset-context`) | Clear all gating filters at once |
 | `/dle-setup` | Run setup wizard |
 | `/dle-summarize` | Generate AI summaries for entries |
 | `/dle-import` | Import ST World Info JSON |
