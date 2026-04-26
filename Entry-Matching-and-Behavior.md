@@ -1,5 +1,8 @@
 # Entry matching and behavior
 
+> [!NOTE]
+> Per-entry frontmatter fields and global settings that refine basic keyword matching: fuzzy search, cooldown, warmup, probability, requires/excludes, contextual gating, decay, cascade links. Use these to control which entries fire under which conditions.
+
 Per-entry frontmatter fields and global settings that control when and how entries trigger. These features refine the basic keyword matching described in [[Pipeline]]. They give you fine-grained control over which entries activate under which conditions.
 
 For the full frontmatter reference, see [[Writing Vault Entries]].
@@ -217,7 +220,7 @@ See [[Writing Vault Entries]] for a complete template.
 
 ---
 
-## Active Character Boost
+## Active character boost
 
 When enabled, automatically matches the active character's vault entry by name or keyword, even if the character isn't mentioned in recent chat messages.
 

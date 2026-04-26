@@ -1,4 +1,4 @@
-# AI-Powered Tools
+# AI tools
 
 Features that use AI to help you build, maintain, and grow your vault. These run alongside [[AI Search]] (which selects entries during generation); the tools on this page actively create or improve vault content.
 
@@ -85,11 +85,13 @@ Auto-summarizes your roleplay into timestamped markdown notes written back to yo
 **Browse past summaries:** `/dle-scribe-history` opens a popup of the current chat's notes.
 
 **Connection options:**
+
 - **Inherit** (default): resolves to AI Search settings
 - **Connection Profile**: any saved Connection Manager profile. Use this to route summaries through a different (often cheaper) model.
 - **Custom Proxy**: a separate Anthropic-compatible Messages API endpoint (e.g., claude-code-proxy)
 
 **Setup:**
+
 1. Enable **Session Scribe** in Settings → Features → Session Scribe
 2. Set the auto-scribe interval (every N messages)
 3. Set the Session Folder
@@ -116,6 +118,7 @@ Scans recent chat for characters, places, items, and concepts that lack a vault 
 **Connection options:** Inherit (default), Connection Profile, or Custom Proxy.
 
 **Setup:**
+
 1. Enable **Auto Lorebook** in Settings → Features → Auto Lorebook
 2. Set the trigger interval
 3. Optionally set a target folder for new entries
@@ -132,6 +135,7 @@ Scans recent chat for characters, places, items, and concepts that lack a vault 
 **When to use:** an entry isn't triggering as expected, or you want a second opinion on key choices after writing the entry.
 
 **Modes** (`optimizeKeysMode`):
+
 - `keyword`: pure keyword optimization without AI
 - `two-stage`: AI analyzes content and suggests keys
 
@@ -156,6 +160,7 @@ When enabled, the Session Scribe's latest summary is fed into the AI Search cont
 **Setup:** enable **Scribe-Informed Retrieval** in [[Settings Reference|AI Search settings]].
 
 **Requires:**
+
 - Session Scribe enabled
 - At least one summary written for the current chat
 

@@ -156,7 +156,7 @@ Size estimates: **[S]** small, **[M]** medium, **[L]** large.
 
 ---
 
-*Sources: Reddit ([v0.14 post](https://www.reddit.com/r/SillyTavernAI/comments/1ruxeqy/deeplore_enhanced_aipowered_lorebook_injection/), [v0.2.0 post](https://www.reddit.com/r/SillyTavernAI/comments/1s07i8f/deeplore_enhanced_v020_your_obsidian_vault_is_now/)), GitHub issues ([#3](https://github.com/pixelnull/sillytavern-DeepLore-Enhanced/issues/3), [#5](https://github.com/pixelnull/sillytavern-DeepLore-Enhanced/issues/5)), 5-expert code audit (2026-03-19), 8-agent comprehensive audit (2026-03-23), 5-perspective review and fixes (2026-03-23), 6-agent graph popup audit (2026-03-24).*
+*Sources: Reddit ([v0.14 post](https://www.reddit.com/r/SillyTavernAI/comments/1ruxeqy/deeplore_enhanced_aipowered_lorebook_injection/), [v0.2.0 post](https://www.reddit.com/r/SillyTavernAI/comments/1s07i8f/deeplore_enhanced_v020_your_obsidian_vault_is_now/)), GitHub issues ([#3](https://github.com/pixelnull/sillytavern-DeepLore-Enhanced/issues/3), [#5](https://github.com/pixelnull/sillytavern-DeepLore-Enhanced/issues/5)), 5-expert code audit (2026-03-19), 8-agent audit (2026-03-23), 5-perspective review and fixes (2026-03-23), 6-agent graph popup audit (2026-03-24).*
 
 ---
 
@@ -172,7 +172,7 @@ These are SillyTavern World Info features that DLE does not currently implement.
 
 | Item | Source | Summary |
 |------|--------|---------|
-| **Whole-word boundary regex parity** | BUG-044 | DLE smart-boundary differs from ST `(?:^|\W)(...)(?:$|\W)` for `_`-prefixed keys, multi-word keys, and NFC-normalized keys. Imported WI lorebooks silently match different sets. |
+| **Whole-word boundary regex parity** | BUG-044 | DLE smart-boundary differs from ST `(?:^\|\W)(...)(?:$\|\W)` for `_`-prefixed keys, multi-word keys, and NFC-normalized keys. Imported WI lorebooks silently match different sets. |
 | **Regex-key support** | BUG-045 | `/pattern/flags` keys silently treated as literal strings; WI imports lose all regex keys. |
 | **`selectiveLogic` modes (NOT_ALL/NOT_ANY/AND_ALL)** | BUG-046 | DLE hard-codes AND_ANY. WI books with NOT_ANY (negative gating, very common) silently inverted. |
 | **Sticky timed effect** | BUG-047 | WI sticky (force-active for N messages after activation) not implemented. DLE drops entries after one generation regardless of sticky frontmatter. |

@@ -1,5 +1,8 @@
 # Writing Vault Entries
 
+> [!NOTE]
+> Templates and frontmatter reference for lorebook entries. Tag a note with `#lorebook`, add `keys`, optional `summary` for AI search, and any per-entry behavior fields (cooldown, requires, custom gating). Every template on this page is copy-paste ready.
+
 This page explains how to create lorebook entries in your Obsidian vault for DeepLore. Every template below is a complete, working example you can copy into a new Obsidian note and modify.
 
 ## How it works
@@ -100,6 +103,7 @@ Use `[[wikilinks]]` to reference other entries in your vault. DeepLore uses thes
 The `summary` field is used **only** by [[AI Search]] to decide whether to select an entry. It is never injected into the writing AI's context (the full content handles that).
 
 A good summary answers three questions:
+
 1. **What is this?** Category, role, core identity (1 sentence)
 2. **When should it be selected?** Situations, triggers, relevant topics (1-2 sentences)
 3. **Key relationships.** Connected entries, if important (brief)
@@ -178,6 +182,7 @@ Valen fights with twin short swords and weaves shadow magic between strikes...
 ```
 
 Notice what changed compared to the raw Obsidian note:
+
 - The **first H1 heading** (`# Valen Ashwick`) is stripped. It's redundant with the XML wrapper title.
 - **Wikilinks** are converted to plain text: `[[Sera Thornwick]]` becomes `Sera Thornwick`, `[[Link|Display]]` becomes `Display`.
 - **HTML div tags** are stripped (the content inside is kept, so meta-blocks still work).
@@ -747,6 +752,7 @@ A ritual binding developed by the [[Ironveil Guild]]...
 ```
 
 **Use cases:**
+
 - Lore mechanics that always travel together (e.g., a blood bond entry cascading to the feeding mechanics entry)
 - Locations with sub-locations (e.g., a fortress cascading to its dungeon and armory)
 - Characters with dedicated lore entries (e.g., a character cascading to their unique ability entry)
@@ -773,6 +779,7 @@ Core rules that should always be present in context...
 ```
 
 **When to use which:**
+
 - `#lorebook-always` tag: quick, visible at a glance in Obsidian's tag system
 - `constant: true` field: useful when you want to keep the tags array clean or when programmatically managing entries
 
@@ -815,6 +822,7 @@ The Docks district has been the center of Greymarch's smuggling operations for d
 ```
 
 **How it works:**
+
 - Entries without contextual fields are always eligible (they pass through unfiltered)
 - Each field is checked independently: an entry with only `era` set is filtered only on era, regardless of location/scene/character
 - Use `/dle-context-state` to see the current active context

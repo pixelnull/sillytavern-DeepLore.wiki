@@ -22,9 +22,11 @@ Install steps for DeepLore. Install the extension, point it at an Obsidian vault
 2. Go to the **Extensions** panel (puzzle piece icon)
 3. Click **Install Extension**
 4. Paste the URL:
+
    ```
    https://github.com/pixelnull/sillytavern-DeepLore-Enhanced
    ```
+
 5. Click **Install**
 
 ### Option B: manual git clone
@@ -127,7 +129,7 @@ git pull
 - **Custom Proxy mode:** Verify the proxy is running (`curl http://localhost:42069` or equivalent). Confirm `enableCorsProxy: true` is set in `config.yaml`. Check the proxy's console for errors.
 - **Timeout:** AI search has a configurable timeout (default 10 seconds). Slow providers may need a longer timeout. See [[Settings Reference]].
 
-### No entries found after Refresh Index
+### No entries found after refresh
 
 - **Check your tags:** Entries must carry the `lorebook` tag (or whatever you set as the lorebook tag). The tag belongs in the frontmatter `tags` array.
 - **Check the vault directory:** DLE scans the entire vault by default. Folder filter in settings restricts it if you want.

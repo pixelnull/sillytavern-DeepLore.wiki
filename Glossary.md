@@ -152,6 +152,7 @@ A per-feature connection. DLE has independent channels for AI search, the Librar
 
 **Librarian**
 Two linked systems sharing the name:
+
 1. **Generation tools.** The writing AI gets `search` and `flag` tools during generation. `search` queries the vault for entries the pipeline missed. `flag` records gaps when the writing AI reaches for lore that is not in your vault.
 2. **Emma.** A separate chat agent (opened via `/dle-librarian`, the drawer Librarian tab, or by clicking a flag) that helps you author or update vault entries from flagged gaps. Her toolset includes `search_vault`, `get_entry`, `get_full_content`, `find_similar`, `get_writing_guide`, `flag_entry_update`, and more. Both halves require a tool-calling provider on their connection. Emma uses her own connection channel, separate from AI search.
 

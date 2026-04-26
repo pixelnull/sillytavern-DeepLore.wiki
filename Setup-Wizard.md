@@ -1,5 +1,8 @@
 # Setup wizard
 
+> [!NOTE]
+> Nine-page wizard from install to working lore injection. Covers vault connection, tags, matching, AI search, the Librarian, vault structure, and lorebook import. Run automatically on first load or via `/dle-setup`.
+
 The setup wizard walks you through configuring DeepLore for the first time. Nine pages: vault connection, tags, matching, AI search, the Librarian, vault structure, and lorebook import. Goes from install to working lore injection without leaving the popup.
 
 ## When it runs

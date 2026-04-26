@@ -1,5 +1,8 @@
 # Injection and context control
 
+> [!NOTE]
+> Where entries land in the prompt (position, depth, role) and per-chat overrides (pin, block, contextual gating, folder filter) that steer injection without touching frontmatter.
+
 How and where entries land in the prompt, and the per-chat overrides that let you steer what gets injected on this chat without touching frontmatter.
 
 For the upstream stages that decide which entries reach injection, see [[Pipeline]] and [[Entry Matching and Behavior]].

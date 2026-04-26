@@ -6,8 +6,9 @@ The AI Notepad lets the writing AI keep private session notes: things it should 
 > The settings panel labels this feature **"AI Notebook"**. The wiki uses "AI Notepad" because that matches the setting key prefix (`aiNotepad*`) and the slash command (`/dle-ai-notepad`). Same feature, two names.
 
 This is a different feature from:
+
 - The **Author's Notebook** (`/dle-notebook`), which is written by you, the author, as a per-chat scratchpad
-- The **Session Scribe** ([[AI Powered Tools|Scribe]]), which writes longer summaries back to your Obsidian vault
+- The **Session Scribe** ([[AI Tools|Scribe]]), which writes longer summaries back to your Obsidian vault
 
 All three coexist; they target different writing tasks and have independent settings.
 
@@ -30,7 +31,7 @@ The reader never sees the tags. The AI gets its notes back every turn.
 
 ### Extract mode
 
-The writing AI writes normally with no special tags. After generation, a separate API call sends the response to a second model that extracts noteworthy details:
+The writing AI writes normally with no special tags. After generation, a separate API call sends the response to a second model that extracts details worth keeping:
 
 1. DLE sends the latest AI response + previous notes to the extraction model
 2. The extraction model returns bullet points worth remembering, or `NOTHING_TO_NOTE`
@@ -120,6 +121,6 @@ In tag mode, the instruction prompt is appended after the notes, telling the AI 
 ## Related pages
 
 - [[Features]]: feature overview
-- [[AI Powered Tools]]: Session Scribe (longer summaries to vault), Auto Lorebook, Librarian, others
+- [[AI Tools]]: Session Scribe (longer summaries to vault), Auto Lorebook, Librarian, others
 - [[Injection and Context Control]]: how injection position, depth, and role work
 - [[Slash Commands]]: `/dle-ai-notepad` and `/dle-notebook` reference

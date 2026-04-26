@@ -101,6 +101,7 @@ Summary of the next entry.
 - **Summary text:** comes from the `summary` frontmatter field if present. Otherwise the entry content is truncated to **Manifest Summary Length** (default 600 characters).
 
 The manifest header tells the AI:
+
 - How many candidate entries are in the manifest
 - Total non-constant selectable entries from the candidate pool (in two-stage mode this is the keyword-matched count, not the full vault count)
 - How many entries are always included (constants) and their token cost
@@ -209,7 +210,7 @@ For large vaults (40+ selectable entries with 4+ distinct categories), AI search
 2. **First AI call: category selection.** A compact category manifest is sent; the AI picks relevant categories.
 3. **Second AI call: entry selection.** Only entries in the selected categories are included in the normal manifest.
 
-**Safety valve:** if the category filter would remove more than the configured threshold of entries (default 80%, controlled by **Category Filtering Strength** / `hierarchicalAggressiveness`, range 0.0-0.8), the pre-filter is skipped and the full manifest is used. Prevents overly aggressive AI category selection from hiding relevant entries.
+**Safety valve:** if the category filter would remove more than the configured threshold of entries, the pre-filter is skipped and the full manifest is used. Default threshold is 80%, controlled by **Category Filtering Strength** (`hierarchicalAggressiveness`, range 0.0-0.8). Prevents overly aggressive AI category selection from hiding relevant entries.
 
 **When it activates:** automatically when the vault has 40+ selectable (non-constant) entries and 4+ distinct categories, AND `hierarchicalPreFilter` is enabled.
 
@@ -225,7 +226,7 @@ Custom Proxy mode only. Connection Profile mode does not support `cache_control`
 
 ## Scribe-informed retrieval
 
-When enabled, the [[AI Powered Tools|Session Scribe]]'s latest summary is fed into the AI search context as additional story background. This widens what AI search can reason about beyond the recent chat messages.
+When enabled, the [[AI Tools|Session Scribe]]'s latest summary is fed into the AI search context as additional story background. This widens what AI search can reason about beyond the recent chat messages.
 
 **Setup:** enable **Scribe-Informed Retrieval** in [[Settings Reference|AI Search settings]].
 
@@ -260,6 +261,6 @@ Ensures that when budget is limited, the most relevant entries are always includ
 - [[Pipeline]]: where AI search fits in the full generation flow
 - [[Settings Reference]]: every AI search setting documented
 - [[Writing Vault Entries]]: how to write entries and summaries that work well with AI search
-- [[AI Powered Tools]]: Session Scribe, Auto Lorebook, the Librarian, and other AI features
+- [[AI Tools]]: Session Scribe, Auto Lorebook, the Librarian, and other AI features
 - [[Features]]: overview of all DeepLore features
 - [[Installation]]: how to set up AI search connections

@@ -39,7 +39,7 @@ DLE supports multiple Obsidian vaults. Each vault has its own host, port, API ke
 | **Seed Tag** | `lorebook-seed` | Tag for entries whose content is sent to the AI as story context on new chats. Not injected; only informs AI selection. See [[Features#New Chat Features]]. |
 | **Bootstrap Tag** | `lorebook-bootstrap` | Tag for entries that force-inject when chat is short, then become regular entries. See [[Features#New Chat Features]]. |
 | **Librarian Guide Tag** | `lorebook-guide` | Tag for entries Emma reads but the writing AI never sees. Used for writing-style guides. The conflict rule: if both `lorebook-guide` and a regular lorebook tag are set, `guide` wins at runtime. |
-| **New Chat Threshold** | `3` | 1-20 | Message count below which seed context is sent and bootstrap entries force-inject. |
+| **New Chat Threshold** | `3` (range 1-20) | Message count below which seed context is sent and bootstrap entries force-inject. |
 
 ## Field definitions path (Connection tab → Obsidian sub-tab)
 
@@ -82,7 +82,9 @@ This sub-tab houses one accordion section per AI feature. Each section configure
 | **Boost After N Skips** | `5` | 2-20 | Consecutive generations an entry is skipped before its freshness boost kicks in. |
 | **Penalize After N in a Row** | `2` | 2-10 | Consecutive generations an entry is injected before its frequency penalty kicks in. |
 
-### Matching advanced (Matching tab → Show Advanced)
+### Matching advanced
+
+Found under **Matching tab → Show Advanced**.
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -141,7 +143,7 @@ Visible when Search Mode is `two-stage` or `ai-only`.
 
 **Test AI Search** tests the connection. **Preview AI Prompt** shows the full prompt that would be sent. **AI Stats** shows session usage: AI calls, cache hits, estimated input/output tokens.
 
-### AI search prompt and context (AI Search → Show Prompt & Context)
+### AI search prompt and context
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -152,7 +154,9 @@ Visible when Search Mode is `two-stage` or `ai-only`.
 | **Force merge system prompt into user message** | Off | Toggle | Merge the system prompt into the user message. Use when the provider rejects or mishandles the system role (e.g., some Z.AI GLM versions). Try Prompt Post-Processing Semi/Strict first. |
 | **Use Session Notes as AI Context** | Off | Toggle | Feed the Session Scribe's latest summary into AI search context for better entry selection. See [[Features#Use Session Notes as AI Context]]. |
 
-### AI search filtering (AI Search → Show Filtering)
+### AI search filtering
+
+Found under **AI Search → Show Filtering**.
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -160,7 +164,9 @@ Visible when Search Mode is `two-stage` or `ai-only`.
 | **Category Filtering Strength** (Hierarchical Aggressiveness) | `0.8` | 0.0-0.8 | How aggressively the category pre-filter culls entries. 0.0 keeps all categories. 0.8 trims up to 80%. The safety valve falls back to the full manifest if filtering would remove more than this fraction. |
 | **AI Entry Description Mode** (Manifest Summary Mode) | `prefer_summary` | Dropdown | How entry descriptions are built for the AI manifest. `prefer_summary`: use `summary` if present, fall back to truncated content. `summary_only`: only include entries with summaries. `content_only`: always truncate content, ignore summaries. |
 
-### Optimize Keys (AI Search → Show AI Utilities)
+### Optimize keys
+
+Found under **AI Search → Show AI Utilities**.
 
 Settings for the `/dle-optimize-keys` command, which refines entry keywords using AI analysis.
 
@@ -277,7 +283,9 @@ Tool-assisted lore retrieval and gap detection. When enabled, the writing AI can
 | **System Prompt Mode** | `default` | Radio | `default`: built-in Librarian system prompt. `append`: add custom text after the default. `override`: replace the role/persona section only (manifest, gap context, chat, draft, tools, response format still appended). `strict-override`: pure passthrough, custom text IS the entire system prompt. |
 | **Custom System Prompt** | (none) | Text | Custom system prompt text. Used in `append`, `override`, and `strict-override` modes. |
 
-## Graph (Features tab → Graph)
+## Graph
+
+Found under **Features tab → Graph**.
 
 Settings for the interactive entry relationship graph (`/dle-graph`). The graph also has its own in-window settings panel (gear icon) with live sliders and presets. Changes save to your DLE settings and persist.
 
@@ -297,7 +305,9 @@ Settings for the interactive entry relationship graph (`/dle-graph`). The graph 
 
 Graph physics presets (Compact, Balanced, Spacious, Ginormous) set Repulsion / Gravity / Damping to recommended combinations. Individual sliders fine-tune from there.
 
-## Index and cache (System tab → Show Advanced)
+## Index and cache
+
+Found under **System tab → Show Advanced**.
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|

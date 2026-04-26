@@ -1,5 +1,8 @@
 # Custom Fields
 
+> [!NOTE]
+> Define your own frontmatter fields for contextual gating beyond the four built-ins (era, location, scene_type, character_present). Tag entries with values, set the active context via slash commands or the Filters tab, and entries that don't match get filtered out.
+
 DeepLore lets you define your own frontmatter fields for contextual gating. Beyond the four built-in fields (era, location, scene_type, character_present), you can create any field your world needs: mood, faction, time_of_day, threat_level, whatever fits your setting.
 
 ## How it works
@@ -100,6 +103,7 @@ threat_level: 8
 ```
 
 Multi-value fields accept either a scalar or an array:
+
 ```yaml
 era: medieval           # single value
 era:                    # multiple values
@@ -121,6 +125,7 @@ Use slash commands to set the current context:
 Without a value argument, `/dle-set-field` shows a selection popup listing all values found in your vault with entry counts.
 
 The built-in fields have shorthand aliases:
+
 ```
 /dle-set-era medieval
 /dle-set-location tavern

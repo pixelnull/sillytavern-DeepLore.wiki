@@ -6,7 +6,7 @@ The under-the-hood systems that make DeepLore fast, reliable, and provider-agnos
 
 ## Connection channels (six independent)
 
-DeepLore has six independent AI connection channels. Each feature picks its own provider, profile, proxy, model, and timeout. The channels are kept separate on purpose so you can route a tool-calling Claude or GPT-4o to Emma while AI search runs on a cheap model, or split Scribe to a long-context model and keep retrieval on Haiku.
+DeepLore has six independent AI connection channels. Each feature picks its own provider, profile, proxy, model, and timeout. The channels are kept separate on purpose. Route a tool-calling Claude or GPT-4o to Emma while AI search runs on a cheap model. Split Scribe to a long-context model and keep retrieval on Haiku.
 
 | Channel | Settings prefix | Default mode | What it does |
 |---|---|---|---|
@@ -43,7 +43,7 @@ config.yaml, or use a Connection Profile instead of Custom Proxy mode.
 
 ---
 
-## ST CORS proxy (the only network bridge DLE uses)
+## ST CORS proxy
 
 DeepLore uses SillyTavern's built-in CORS proxy. There is no DLE server plugin. Two paths use it:
 
@@ -101,6 +101,7 @@ Connect multiple Obsidian vaults at once. Each vault has its own host, port, API
 The parsed vault index gets saved to IndexedDB (database `DeepLoreEnhanced`, store `vaultCache`) after every successful build.
 
 On page load:
+
 1. DLE hydrates from IndexedDB instantly (no Obsidian call needed).
 2. A background validator hits Obsidian and reconciles changes.
 3. UI surfaces show the cached state immediately so the first generation works without waiting.
@@ -190,7 +191,7 @@ Most regenerations, swipes, and non-lore-relevant messages reuse cached results 
 
 ---
 
-## Hierarchical manifest clustering (optional Category Pre-filter)
+## Hierarchical manifest clustering
 
 Off by default. Toggle via AI Search → Show Filtering → **Category Pre-filter**.
 
