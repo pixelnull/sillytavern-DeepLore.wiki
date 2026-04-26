@@ -12,12 +12,37 @@ DeepLore connects your [Obsidian](https://obsidian.md/) vault to [SillyTavern](h
 
 In v2, the writing AI flags gaps mid-generation. Emma, the Librarian agent, helps you author the entries. Your story fills in your world. Your world fires back into your story.
 
+## See it in action
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://youtu.be/jsPE9vkA8ck?si=6r-czyn5TvjdRf7M">
+        <img src="https://img.youtube.com/vi/jsPE9vkA8ck/maxresdefault.jpg" width="280">
+      </a>
+      <br><sub><b>Librarian (Emma)</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://youtu.be/tiq0dfD6-RU?si=pTBw4r-RNCkHsoYZ">
+        <img src="https://img.youtube.com/vi/tiq0dfD6-RU/maxresdefault.jpg" width="280">
+      </a>
+      <br><sub><b>Drawer, Search, Flagging</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://youtu.be/5oU1nFPh_m8?si=DcHkV0XeQJj3bk50">
+        <img src="https://img.youtube.com/vi/5oU1nFPh_m8/maxresdefault.jpg" width="280">
+      </a>
+      <br><sub><b>Relationship Graph</b></sub>
+    </td>
+  </tr>
+</table>
+
 ![DeepLore drawer panel showing the Browse tab with a filterable entry list, token budget bar, priority badges, and temperature heatmap coloring](images/dle-drawer.png)
 
 > [!NOTE]
 > The older standalone [`sillytavern-DeepLore`](https://github.com/pixelnull/sillytavern-DeepLore) extension is deprecated. This repo (formerly DeepLore Enhanced) is the active project. Do not run both at once. Running both corrupts prompt injection.
 
-## Key features
+## What you get
 
 - **Three pipeline modes:** two-stage (keywords pre-filter, then AI selects), AI-only (full vault sent to AI, no keyword filtering), and keywords-only (no AI). Two-stage is the default.
 - **Any LLM provider:** Anthropic, OpenAI, OpenRouter, Gemini, DeepSeek, local backends (Ooba, KoboldCpp, llama.cpp), and anything else SillyTavern's Connection Manager supports.
@@ -57,7 +82,7 @@ In v2, the writing AI flags gaps mid-generation. Emma, the Librarian agent, help
 | **Feature pages** | |
 | [[Drawer]] | Live side panel: Why?, Browse, Gating, Librarian, Tools tabs, temperature heatmap |
 | [[Inspection and Diagnostics]] | Context Cartographer, "Why Not?" tracing, health check, simulation |
-| [[AI-Powered Tools]] | Session Scribe, Auto Lorebook, Optimize Keys, Auto-Summary |
+| [[AI Tools]] | Session Scribe, Auto Lorebook, Optimize Keys, Auto-Summary |
 | [[Entry Matching and Behavior]] | Cooldown, warmup, gating, fuzzy search, decay, cascade links |
 | [[Injection and Context Control]] | Injection positions, Prompt Manager integration, pin and block, contextual gating |
 | [[Custom Fields]] | User-defined frontmatter fields for contextual gating |
