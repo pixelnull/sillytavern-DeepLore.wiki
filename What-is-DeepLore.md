@@ -10,7 +10,7 @@
 
 DeepLore is a lorebook system for SillyTavern that stores its entries in an Obsidian vault and uses an AI to pick the right ones at generation time. This page covers the problem it solves, what changes versus SillyTavern's built-in World Info, and the mental model for what runs on every message.
 
-## The problem
+## The problem: the AI has no memory of your world
 
 When you roleplay in SillyTavern, the writing AI only sees the current prompt: the character card, the system prompt, and the most recent chat messages. It has no persistent memory of your world. If your story has a hundred characters, three factions, a magic system, and a political history, the writing AI knows none of that unless you put it in the prompt every time.
 
@@ -34,14 +34,7 @@ DeepLore (DLE) is an alternative lorebook system that stores entries in an **Obs
 
 **Two-stage retrieval.** World Info matches exact keywords. DLE runs keyword matching first, then an AI reads compact summaries of the keyword candidates and picks the entries that actually fit the scene. A conversation about "the consequences of breaking an oath" pulls in your Bloodchain entry without the word "Bloodchain" appearing.
 
-**Richer entry behavior.** DLE adds per-entry behavior controls beyond what World Info offers:
-
-- **Cooldowns:** skip an entry for N generations after it fires.
-- **Warmup:** require a topic to come up multiple times before injecting.
-- **Conditional gating:** entry A only fires when entry B is also active.
-- **Contextual filtering:** by era, location, scene type, characters.
-- **Cascade links:** one entry fires, its related entries get pulled in.
-- **Fuzzy keyword matching, entry decay, per-chat pin and block overrides.**
+**Richer entry behavior.** DLE adds cooldowns (skip an entry for N generations after it fires), warmup (require a topic to come up multiple times before injecting), conditional gating (entry A only fires when entry B is also active), contextual filtering by era / location / scene type / characters, cascade links (one entry fires, its related entries get pulled in too), fuzzy keyword matching, entry decay, and per-chat pin and block overrides.
 
 **Diagnostics that name the failure.** When something doesn't fire, DLE tells you why. The Context Cartographer (the per-message trace) shows which entries fired, in what stage, with what token cost. The "Why Not?" trace walks an entry through every pipeline stage and names the one that filtered it. The health check audits your vault for misconfiguration with 30+ automated checks.
 
@@ -108,10 +101,7 @@ You send a message
       while generating.
 ```
 
-Stages 2 and 4 are the **two-stage** pipeline. Two other modes exist:
-
-- **AI-only:** sends the entire vault summary to the AI without keyword pre-filtering. More accurate on small vaults, much more expensive on large ones.
-- **Keywords-only:** disables AI search entirely. Free, but loses the contextual matches.
+Stages 2 and 4 are the **two-stage** pipeline. Two other modes exist: **AI-only** sends the entire vault summary to the AI without keyword pre-filtering (more accurate on small vaults, much more expensive on large ones), and **keywords-only** disables AI search entirely (free, but loses the contextual matches).
 
 The point is that **you do not think about any of this while writing**. You write your story; DLE handles injection in the background. The diagnostics are there for when you want to understand or tune what is happening.
 

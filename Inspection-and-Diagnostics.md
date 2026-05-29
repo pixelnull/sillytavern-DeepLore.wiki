@@ -12,7 +12,6 @@ Tools for understanding what DeepLore is doing, why entries did or did not injec
 Adds a book icon button to each AI message's action bar. Click it to see which vault entries were injected for that message, why they matched, and how much context they used.
 
 **The popup shows:**
-
 - Entry name (clickable link to Obsidian when vault connection names match Obsidian vault names)
 - Match type: keyword, AI (with confidence and reason), constant, pinned, or bootstrap
 - Priority value
@@ -24,12 +23,10 @@ Adds a book icon button to each AI message's action bar. Click it to see which v
 - Entry metadata: keys, requires, era, location, wikilinks
 
 **Setup:**
-
 1. Enable "Show Lore Sources Button" in [[Settings Reference|Context Cartographer settings]].
 2. Set vault connection names to match your Obsidian vault names exactly to enable deep links.
 
 **Notes:**
-
 - Source data is saved per-message in `message.extra.deeplore_sources`, so it persists across sessions.
 - The book icon only appears on messages that have lore source data.
 
@@ -40,7 +37,6 @@ Adds a book icon button to each AI message's action bar. Click it to see which v
 View a detailed trace of the last generation with `/dle-inspect`.
 
 **Shows:**
-
 - Pipeline mode (two-stage, ai-only, keywords-only)
 - Per-stage timing breakdown
 - Keyword matches with the specific keyword that fired
@@ -80,7 +76,6 @@ The anonymized report packages:
 - Long-task and memory snapshots from the performance interceptor
 
 **What gets scrubbed:**
-
 - API keys, tokens, OAuth secrets, passwords, cookies, bearer tokens (any field name matching a sensitive pattern is replaced with `<redacted>`)
 - Bearer/Authorization values inside strings
 - URL query-string credentials (`?key=`, `?token=`, etc.)
@@ -90,7 +85,6 @@ The anonymized report packages:
 - User home paths
 
 **What is excluded outright** (never read into the export):
-
 - Chat message bodies
 - Vault entry content
 
@@ -128,7 +122,6 @@ The interceptors are wrapped in try/catch so a bug in the diagnostic layer canno
 Browse all indexed entries via the **Browse tab** in the [[Drawer]], the `/dle-browse` popup, or the "Browse" button in the Quick Actions bar.
 
 **Features:**
-
 - Search by title or keyword (300ms debounce)
 - Filter by status: all, injected, pinned, blocked, constant, seed, bootstrap, never injected
 - Filter by tag (dynamic dropdown from vault tags)
@@ -149,7 +142,6 @@ Browse all indexed entries via the **Browse tab** in the [[Drawer]], the `/dle-b
 When an entry has keywords but did not inject, you can find out exactly why. The "Why Not?" diagnostic walks the entry through every pipeline stage and stops at the first failure.
 
 **Where to access it:**
-
 - In the **Entry Browser** (`/dle-browse`): unmatched entries show a "Why not?" button. Click it to see the diagnosis inline.
 - In the **Pipeline Inspector** (`/dle-inspect`): the "Unmatched entries with keywords" section at the bottom shows inline diagnostics. Click an entry to expand.
 
@@ -183,14 +175,12 @@ Each diagnosis includes a plain-language explanation and, where applicable, a su
 Replay your chat history step by step with `/dle-simulate`. Shows which entries activate and deactivate at each message.
 
 **How it works:**
-
 1. The simulation walks through your chat from message 1 to the end.
 2. At each message, it runs keyword matching against the entries (using your current scan depth and matching settings).
 3. Constants are always active. Bootstrap entries are active until the chat exceeds the New Chat Threshold.
 4. The timeline shows which entries turned on (`+green`) and off (`-red`) at each message boundary.
 
 **The popup shows:**
-
 - A scrollable timeline with one row per message
 - Speaker name and count of active entries
 - Newly activated entries highlighted in green
@@ -199,14 +189,12 @@ Replay your chat history step by step with `/dle-simulate`. Shows which entries 
 - Copy button to export the timeline as plain text
 
 **When to use:** understand how your keywords behave across an entire conversation. Helps identify entries that:
-
 - Trigger too early (keywords are too common)
 - Trigger too late (keywords do not appear until deep into the conversation)
 - Never trigger at all (keywords are wrong or too specific)
 - Flicker on and off (keywords appear intermittently in the scan window)
 
 **Notes:**
-
 - The simulation uses keyword matching only. No AI search, no probability, no warmup, no cooldown. The result is deterministic.
 - Per-entry scan-depth overrides are respected.
 - Run after a conversation has some length to get a meaningful timeline.
@@ -222,7 +210,6 @@ Visualize entry relationships as an interactive force-directed graph with `/dle-
 **When to use:** explore the relationship structure of the vault. Identify clusters of related entries, orphaned entries with no connections, and long dependency chains.
 
 **Notes:**
-
 - Large vaults (200+ entries) may render slowly. The extension warns you before proceeding.
 - Focus mode exits with the `e` key, not Escape (Escape would close the dialog).
 
@@ -233,14 +220,12 @@ Visualize entry relationships as an interactive force-directed graph with `/dle-
 Track how often each entry is matched and injected across generations. View with `/dle-analytics`.
 
 **Shows:**
-
 - Table sorted by injection count: entry name, match count, injection count, last-used timestamp
 - "Never Injected" section for dead-entry detection
 
 **Use case:** identify entries with bad keywords that never trigger, or entries that trigger too frequently.
 
 **Notes:**
-
 - Analytics persist in SillyTavern settings across sessions.
 - Resets when you clear settings or reinstall.
 
@@ -259,9 +244,8 @@ Librarian session stats are tracked at the session level (not reset on chat chan
 Audit vault entries and settings for common issues with `/dle-health`. Runs 30+ checks across multiple categories.
 
 **Check categories:**
-
 - **Multi-vault:** enabled vaults, API key validation
-- **Settings:** scan depth disabled, AI-only mode without profile, proxy URL missing, budget too low, cache TTL, index staleness
+- **Settings:** scan depth disabled, AI mode without profile, proxy URL missing, budget too low, cache TTL, index staleness
 - **Entry config:** duplicate titles, empty keys, empty content, orphaned requires/excludes/cascade_links, requires + excludes same title, self-excluding entries, oversized entries (>1500 tokens), missing summary
 - **Gating:** circular requires, unresolved wikilinks, conflicting overrides
 - **AI search:** entries without summary fields

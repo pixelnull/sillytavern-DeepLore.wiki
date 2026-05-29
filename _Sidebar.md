@@ -1,7 +1,6 @@
 **DeepLore Wiki**
 
 **Getting started**
-
 - [[What is DeepLore]]
 - [[Installation]]
 - [[Quick Start]]
@@ -10,11 +9,10 @@
 - [[For World Info Users]]
 
 **Features**
-
 - [[Features]]
   - [[Drawer]]
   - [[Inspection and Diagnostics]]
-  - [[AI Tools]]
+  - [[AI-Powered Tools]]
   - [[Entry Matching and Behavior]]
   - [[Injection and Context Control]]
   - [[Custom Fields]]
@@ -23,8 +21,10 @@
   - [[Setup and Import]]
 
 **Reference**
-
 - [[Writing Vault Entries]]
+  - [[Frontmatter Fields]]
+  - [[Vault Entry Templates]]
+  - [[Advanced Entry Gating]]
 - [[AI Search]]
 - [[Pipeline]]
 - [[Settings Reference]]
@@ -32,7 +32,6 @@
 - [[Glossary]]
 
 **Help**
-
 - [[Troubleshooting]]
 - [[FAQ]]
 - [[Roadmap]]

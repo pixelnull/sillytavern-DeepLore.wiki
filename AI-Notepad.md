@@ -6,9 +6,8 @@ The AI Notepad lets the writing AI keep private session notes: things it should 
 > The settings panel labels this feature **"AI Notebook"**. The wiki uses "AI Notepad" because that matches the setting key prefix (`aiNotepad*`) and the slash command (`/dle-ai-notepad`). Same feature, two names.
 
 This is a different feature from:
-
 - The **Author's Notebook** (`/dle-notebook`), which is written by you, the author, as a per-chat scratchpad
-- The **Session Scribe** ([[AI Tools|Scribe]]), which writes longer summaries back to your Obsidian vault
+- The **Session Scribe** ([[AI Powered Tools|Scribe]]), which writes longer summaries back to your Obsidian vault
 
 All three coexist; they target different writing tasks and have independent settings.
 
@@ -31,7 +30,7 @@ The reader never sees the tags. The AI gets its notes back every turn.
 
 ### Extract mode
 
-The writing AI writes normally with no special tags. After generation, a separate API call sends the response to a second model that extracts details worth keeping:
+The writing AI writes normally with no special tags. After generation, a separate API call sends the response to a second model that extracts noteworthy details:
 
 1. DLE sends the latest AI response + previous notes to the extraction model
 2. The extraction model returns bullet points worth remembering, or `NOTHING_TO_NOTE`
@@ -47,7 +46,7 @@ Extract mode is useful when your writing model doesn't reliably follow the `<dle
 2. Go to the **Features** tab
 3. Check **Enable AI Notebook**
 4. Choose **Tag** or **Extract** mode
-5. For Extract mode, configure the AI connection (Inherit, Profile, or Proxy)
+5. For Extract mode, configure the AI connection (Inherit or a Connection Profile)
 
 ---
 
@@ -62,12 +61,11 @@ Extract mode is useful when your writing model doesn't reliably follow the `<dle
 | Role | System | Injection role (system, user, or assistant) |
 | Instruction Prompt | (built-in) | Custom prompt override for tag mode instructions |
 | Extract Prompt | (built-in) | Custom prompt override for extract mode |
-| Connection Mode | Inherit | `inherit` (resolves to AI Search settings), `profile` (ST Connection Manager), or `proxy` (CORS proxy) |
+| Connection Mode | Inherit | `inherit` (resolves to AI Search settings) or `profile` (an ST Connection Manager profile) |
 | Profile ID | (none) | Which ST profile to use for extract mode |
-| Proxy URL | `http://localhost:42069` | Proxy endpoint for extract mode |
 | Model | (none) | Model override for extract mode |
 | Max Tokens | 1024 | Token limit for the extraction API call (256-8192) |
-| Timeout | 30s | API timeout for extraction (5-120s) |
+| Timeout | 30s (30000ms) | API timeout for extraction (5000-999999ms) |
 
 ---
 
@@ -86,6 +84,10 @@ Notes are also visible per-message in the **Context Cartographer** popup (the so
 Notes live in `chat_metadata.deeplore_ai_notepad` as a plain text string. They persist with the chat: switching chats loads that chat's notes, and notes survive page reloads. The accumulator is capped at 64KB; when it exceeds the cap, oldest blocks are trimmed at paragraph boundaries (`\n\n`).
 
 Each message's extracted notes are also saved on `message.extra.deeplore_ai_notes` for per-message inspection.
+
+### Pinning notes
+
+In the `/dle-ai-notepad` editor you can **pin** individual lines. Pinned lines are protected: they survive the 64KB cap trim and any deduplication pass, so a critical fact you want kept forever won't be evicted as the note store grows. Pins are stored as normalized keys in `chat_metadata.deeplore_ai_notepad_pins` (per chat). If you later edit a pinned line so it no longer matches its stored key, the pin quietly stops applying rather than erroring.
 
 ### Swipe and edit rollback
 
@@ -121,6 +123,6 @@ In tag mode, the instruction prompt is appended after the notes, telling the AI 
 ## Related pages
 
 - [[Features]]: feature overview
-- [[AI Tools]]: Session Scribe (longer summaries to vault), Auto Lorebook, Librarian, others
+- [[AI Powered Tools]]: Session Scribe (longer summaries to vault), Auto Lorebook, Librarian, others
 - [[Injection and Context Control]]: how injection position, depth, and role work
 - [[Slash Commands]]: `/dle-ai-notepad` and `/dle-notebook` reference

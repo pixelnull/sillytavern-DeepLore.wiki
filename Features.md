@@ -1,8 +1,5 @@
 # Features
 
-> [!NOTE]
-> Quick catalog of DLE features with links to detail pages. Includes the drawer, inspection tools, AI tools (Librarian, Scribe, Auto Lorebook), entry matching, injection control, custom fields, AI Notepad, infrastructure, and import.
-
 DeepLore is feature-dense. This page is a quick catalog with links to the detail pages where each feature is fully explained.
 
 For the core matching pipeline, see [[Pipeline]]. For AI search specifics, see [[AI Search]].
@@ -14,12 +11,6 @@ For the core matching pipeline, see [[Pipeline]]. For AI search specifics, see [
 DLE's persistent side panel shows real-time pipeline feedback. See [[Drawer]] for full details.
 
 ![DLE drawer panel showing the Browse tab with entries, priority badges, token counts, and injection frequency heatmap](images/dle-drawer.png)
-
-<p align="center">
-  <a href="https://youtu.be/tiq0dfD6-RU?si=pTBw4r-RNCkHsoYZ">
-    <img src="https://img.youtube.com/vi/tiq0dfD6-RU/maxresdefault.jpg" alt="Watch: Drawer, Search, and Flagging" width="720">
-  </a>
-</p>
 
 | Feature | What it does |
 |---------|-------------|
@@ -39,12 +30,6 @@ Tools for understanding what DLE is doing and why. See [[Inspection and Diagnost
 
 ![Entry relationship graph with 209 nodes and 418 edges in a force-directed layout, showing link types and node coloring by entry type](images/dle-graph.png)
 
-<p align="center">
-  <a href="https://youtu.be/5oU1nFPh_m8?si=DcHkV0XeQJj3bk50">
-    <img src="https://img.youtube.com/vi/5oU1nFPh_m8/maxresdefault.jpg" alt="Watch: Relationship Graph" width="720">
-  </a>
-</p>
-
 ![Activation simulation timeline showing which entries activate and deactivate across 9 chat messages, with blue-highlighted entry names at each step](images/dle-simulate.png)
 
 | Feature | What it does |
@@ -63,7 +48,7 @@ Tools for understanding what DLE is doing and why. See [[Inspection and Diagnost
 
 ## AI tools
 
-Features that use AI to help you build and maintain your vault. See [[AI Tools]] for full details.
+Features that use AI to help you build and maintain your vault. See [[AI-Powered Tools]] for full details.
 
 ![Session Scribe note in Obsidian showing a timestamped session summary with Key Events, Plot Developments, and Character Dynamics sections](images/dle-scribe-entry.png)
 
@@ -80,12 +65,6 @@ Features that use AI to help you build and maintain your vault. See [[AI Tools]]
 ## Librarian
 
 Two linked things: writing-AI tools (`search` and `flag`) that run during generation, and Emma, the chat agent for authoring entries from flagged gaps. The Librarian has its own drawer tab, settings subtab, and connection channel. Tool-calling provider required (Claude, Gemini, OpenAI-compatible, Cohere).
-
-<p align="center">
-  <a href="https://youtu.be/jsPE9vkA8ck?si=6r-czyn5TvjdRf7M">
-    <img src="https://img.youtube.com/vi/jsPE9vkA8ck/maxresdefault.jpg" alt="Watch: Librarian (Emma)" width="720">
-  </a>
-</p>
 
 | Feature | What it does |
 |---------|-------------|
@@ -113,7 +92,6 @@ Per-chat AI-extracted session notes injected into context. The AI maintains runn
 | **Tag extraction** | AI wraps notes in `<dle-notes>` tags; DLE extracts and stores them, then strips them from the visible message |
 | **Per-chat storage** | Notes stored on `chat_metadata.deeplore_ai_notepad`; accumulate as the chat grows |
 | **Configurable injection** | Position, depth, and role controls; same pattern as Author's Notebook |
-| **Per-message tracking** | Each message's extracted notes stored on `message.extra.deeplore_ai_notes`; visible in Context Cartographer |
 | **Independent connection** | Separate connection channel for the extraction call |
 | **`/dle-ai-notepad`** | View, edit, or clear accumulated notes |
 
@@ -166,8 +144,7 @@ Under-the-hood systems that make DLE fast and reliable. See [[Infrastructure]] f
 | **IndexedDB persistent cache** | Instant startup from browser-side cache |
 | **Reuse sync** | Skip re-parsing unchanged entries on refresh |
 | **Circuit breaker** | Exponential backoff on Obsidian connection failures; AI search circuit trips after 2 consecutive failures (30s cooldown) |
-| **Prompt cache optimization** | Anthropic prompt caching for proxy mode AI calls |
-| **Sliding window AI cache** | Reuse AI results when chat changes are lore-irrelevant |
+| **Sliding window AI cache** | Reuse AI search results when recent chat changes don't mention any vault entity, so identical lookups skip the provider call entirely |
 | **Hierarchical manifest clustering** | Two-call AI approach for vaults with 40+ entries |
 | **HTTPS support** | Obsidian connections support HTTPS for remote or secured setups, with auto-diagnosis of cert/auth/unreachable failure modes |
 | **Flight recorder** | Ring buffer captures recent extension activity (pipeline runs, tool calls, errors) for export |

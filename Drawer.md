@@ -1,19 +1,10 @@
 # Drawer Panel
 
-> [!NOTE]
-> The drawer is DLE's persistent side panel. Live pipeline feedback during chat: injected entries, why they fired, token budget. Tabs: Browse, Why?, Filters, Librarian, Tools.
-
 The drawer is DLE's persistent side panel. It shows live pipeline feedback during your chat: which entries were injected, why, and how your token budget is being used.
 
 The drawer opens automatically when DLE is enabled and has data to display.
 
 ![DLE drawer panel showing the Browse tab with a scrollable entry list, Idle status indicator, 234 entries indexed, token budget bar at 1,138 tokens, and per-entry priority badges and injection counts](images/dle-drawer.png)
-
-<p align="center">
-  <a href="https://youtu.be/tiq0dfD6-RU?si=pTBw4r-RNCkHsoYZ">
-    <img src="https://img.youtube.com/vi/tiq0dfD6-RU/maxresdefault.jpg" alt="Watch: Drawer, Search, and Flagging" width="720">
-  </a>
-</p>
 
 ---
 
@@ -55,7 +46,6 @@ Shows what happened in the last generation. Tab and panel header both read "Inje
 **Filter toggle**: switch between Injected, Filtered, or Both.
 
 **Injected entries** show:
-
 - Entry title with match label (CONST, PIN, INIT, SEED, KEY, AI)
 - For AI matches: confidence level and selection reason
 - For keyword matches: the triggering keyword(s)
@@ -64,7 +54,6 @@ Shows what happened in the last generation. Tab and panel header both read "Inje
 - Browse navigation button (arrow icon): jumps to this entry in the Browse tab
 
 **Filtered entries** show categorized rejection reasons:
-
 - Budget and limit cuts
 - Contextual gating filters
 - Requires and excludes gating
@@ -77,12 +66,10 @@ Shows what happened in the last generation. Tab and panel header both read "Inje
 **Generation diff**: when the injected set changes between generations, badges show `+N new` and `-N removed` with brief reasons (e.g., "Bootstrap fall-off", "No longer matched").
 
 **Toolbar buttons**:
-
 - **Copy titles**: copies injected entry titles to clipboard
 - **Full View**: opens the full `/dle-why` popup
 
 **Entry Timers** (collapsible at the bottom) shows active per-entry state:
-
 - Cooldown entries with generations remaining
 - Stale entries (above the decay boost threshold, not recently injected)
 - Decay penalties (injected too many consecutive times)
@@ -98,7 +85,6 @@ Searchable, filterable list of all indexed entries. Virtual scrolling handles va
 **Search**: type to filter by title or keyword (300ms debounce). Press `/` to focus the search field.
 
 **Status filters** (8 options):
-
 - All: show everything
 - Injected: entries injected in the last generation
 - Pinned: entries pinned to this chat
@@ -115,21 +101,18 @@ Searchable, filterable list of all indexed entries. Virtual scrolling handles va
 **Custom field filters**: dropdowns for any custom gating fields defined in `field-definitions.yaml` are added automatically alongside the tag filter.
 
 **Sort options** (7 options):
-
 - Priority ascending or descending (default: priority ascending)
 - Alphabetical A-Z or Z-A
 - Token count ascending or descending
 - Injection count descending (most-injected first, this chat)
 
 **Entry rows** show:
-
 - Title, priority badge, token count
 - Per-chat injection count badge (e.g., `3x`)
 - Temperature heatmap coloring (see below)
 - Status indicators (injected, pinned, blocked markers)
 
 **Expand an entry** to see:
-
 - Content preview (first 200 characters)
 - Keywords list
 - Pin and block toggle buttons (per-chat)
@@ -142,14 +125,12 @@ Searchable, filterable list of all indexed entries. Virtual scrolling handles va
 The Filters tab (panel id `gating`) shows and edits the contextual gating state for the current chat.
 
 **Folder filter section** at the top:
-
 - Status dot (green when filter active, grey when off)
 - Active folder chips
 - Plus-circle button to pick folders to filter by
 - "All folders active" empty state when no filter is set
 
 **Field-by-field controls** for each defined gating field:
-
 - **Era**: current era filter (with entry impact count: "filtering N entries")
 - **Location**: current location filter
 - **Scene Type**: current scene type filter
@@ -159,7 +140,6 @@ The Filters tab (panel id `gating`) shows and edits the contextual gating state 
 Each field has an Edit button that triggers the matching `/dle-set-field` command and its browse popup.
 
 **Toolbar buttons**:
-
 - **Clear all gating filters**: resets every gating field to unset
 - **Manage Fields** (gear icon): opens the rule builder UI to add, remove, or modify custom gating fields. Field definitions are stored in `field-definitions.yaml` in your vault. Each field has a type (`string`, `number`, or `boolean`), a gating operator (`match_any`, `match_all`, `not_any`, `exists`, `not_exists`, `eq`, `gt`, or `lt`), and a tolerance level.
 - **Full View**: opens the full `/dle-context-state` popup
@@ -171,7 +151,6 @@ Each field has an Edit button that triggers the matching `/dle-set-field` comman
 Lore gap inbox. Surfaces references the writing AI mentioned during chat that don't have matching vault entries, so you can decide whether to author them.
 
 **Sub-tabs**:
-
 - **Flags**: lore gaps detected during pipeline runs
 - **Activity**: recent Librarian actions and draft history
 
@@ -182,13 +161,11 @@ Each sub-tab shows a count badge.
 **Bulk selection**: select-all checkbox plus per-item checkboxes for batch operations on multiple gaps at once.
 
 **Action buttons** (enabled when items are selected):
-
 - **Open**: open the selected gap in the Librarian editor
 - **Mark Done**: mark selected gaps as written
 - **Remove**: hide on first click; dismiss forever on second click
 
 **Bottom toolbar** (always visible):
-
 - **New Entry**: create a new vault entry from scratch
 - **Vault Review**: AI-guided review of your vault for coverage gaps
 

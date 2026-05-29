@@ -1,8 +1,5 @@
 # Custom Fields
 
-> [!NOTE]
-> Define your own frontmatter fields for contextual gating beyond the four built-ins (era, location, scene_type, character_present). Tag entries with values, set the active context via slash commands or the Filters tab, and entries that don't match get filtered out.
-
 DeepLore lets you define your own frontmatter fields for contextual gating. Beyond the four built-in fields (era, location, scene_type, character_present), you can create any field your world needs: mood, faction, time_of_day, threat_level, whatever fits your setting.
 
 ## How it works
@@ -29,7 +26,7 @@ All four use the `match_any` operator and `moderate` tolerance by default.
 
 ### Visual editor (recommended)
 
-Click **Manage Fields** in the drawer's Filters tab or in Settings. The rule builder lets you:
+Open the rule builder from the gear icon in the drawer's **Filters** tab toolbar, or the **Edit Fields** button in the Settings popup. The rule builder lets you:
 
 - Add, delete, duplicate, and reorder fields
 - Set field name (snake_case), display label, data type, and multi-value toggle
@@ -80,7 +77,7 @@ Field definitions are stored at `DeepLore/field-definitions.yaml` in your primar
 | `contextKey` | string | No | Key in chat context state (default: same as `name`) |
 | `values` | string[] | No | Allowed values list (empty = freeform) |
 
-Reserved names that cannot be used: `keys`, `priority`, `tags`, `requires`, `excludes`, `position`, `depth`, `role`, `scandepth`, `excluderecursion`, `refine_keys`, `cascade_links`, `cooldown`, `warmup`, `probability`, `summary`, `graph`, `enabled`, `constant`, `seed`, `bootstrap`, `type`, `fileclass`, `status`, `aliases`.
+Reserved names that cannot be used: `keys`, `priority`, `tags`, `requires`, `excludes`, `position`, `depth`, `role`, `scandepth`, `excluderecursion`, `refine_keys`, `selective_logic`, `cascade_links`, `cooldown`, `warmup`, `probability`, `summary`, `graph`, `enabled`, `constant`, `seed`, `bootstrap`, `type`, `fileclass`, `status`, `aliases`.
 
 ## Using fields in frontmatter
 
@@ -103,7 +100,6 @@ threat_level: 8
 ```
 
 Multi-value fields accept either a scalar or an array:
-
 ```yaml
 era: medieval           # single value
 era:                    # multiple values
@@ -125,7 +121,6 @@ Use slash commands to set the current context:
 Without a value argument, `/dle-set-field` shows a selection popup listing all values found in your vault with entry counts.
 
 The built-in fields have shorthand aliases:
-
 ```
 /dle-set-era medieval
 /dle-set-location tavern
@@ -135,7 +130,7 @@ The built-in fields have shorthand aliases:
 
 View all active filters with `/dle-context-state` (alias: `/dle-ctx`).
 
-You can also set context from the drawer's **Gating** tab by clicking the value buttons.
+You can also set context from the drawer's **Filters** tab by clicking the value buttons.
 
 ## Gating operators
 
