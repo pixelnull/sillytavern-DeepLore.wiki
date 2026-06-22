@@ -116,7 +116,7 @@ A good summary answers three questions:
 **Good summary** (lore concept):
 > "The biological dependency created when a vampire feeds from a mortal. Select when feeding, biting, addiction, venom, feeding sites, or chattel dynamics come up. Scales with vampire age."
 
-Keep summaries under 600 characters (recommended, not enforced; configurable via `aiSearchManifestSummaryLength`, default 600 — beyond that, the manifest silently truncates). Focus on *when to select*, not *what to write*. Do NOT include physical descriptions, atmospheric prose, or info only useful after injection.
+Keep summaries under 600 characters (a recommendation, not a limit: an authored `summary` is sent to the selection AI verbatim, never truncated). The `aiSearchManifestSummaryLength` setting (default 600) only governs the *fallback* truncation length applied to an entry's content when it has no `summary` field. Focus on *when to select*, not *what to write*. Do NOT include physical descriptions, atmospheric prose, or info only useful after injection.
 
 ## Hiding content from the writing AI
 

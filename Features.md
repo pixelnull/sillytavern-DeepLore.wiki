@@ -79,7 +79,7 @@ Two linked things: writing-AI tools (`search` and `flag`) that run during genera
 | **Customizable persona** | Tweak Emma's personality and focus through an editable prompt |
 
 > [!IMPORTANT]
-> Turning on the Librarian auto-enables function calling on the active connection profile. If you disable function calling elsewhere, tool invocations break.
+> The Librarian needs function calling. Turning it on reminds you to enable "Enable function calling" in SillyTavern's AI Response Configuration (you must flip that toggle yourself); without it, tool invocations break. The Librarian uses its own configured connection profile, not whatever profile happens to be active.
 
 ---
 

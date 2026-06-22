@@ -2,7 +2,7 @@
 
 The setup wizard walks you through configuring DeepLore for the first time. Nine pages: Welcome, vault connection, tags and search mode, matching, AI search, the Librarian, vault structure, lorebook import, and Done. It takes you from install to working lore injection without leaving the popup.
 
-If you pick **keywords-only** on the tags-and-search-mode page, the AI search and Librarian pages are skipped — both need a tool-calling AI connection — so you'll see seven pages instead of nine.
+If you pick **keywords-only** on the tags-and-search-mode page, the AI search and Librarian pages are skipped (keywords-only mode makes no AI calls at all), so you'll see seven pages instead of nine.
 
 ## When it runs
 
@@ -59,7 +59,7 @@ Configure which Obsidian tags identify lorebook entries, and pick your search st
 | Two-stage | Keywords pre-filter, then AI search ranks the candidates. Recommended |
 | AI only | Send the entire vault manifest to AI search. More thorough, more expensive |
 
-If you select keywords-only, the AI search and Librarian pages are skipped. (Both depend on a tool-calling AI connection.)
+If you select keywords-only, the AI search and Librarian pages are skipped. (Keywords-only mode makes no AI calls, so neither page applies.)
 
 ### 4. Matching configuration
 
@@ -88,7 +88,7 @@ Click a preset to fill the values, or set them manually:
 
 *Skipped if you chose keywords-only on page 3.*
 
-DLE connects to an AI for entry selection through a saved **SillyTavern Connection Manager profile**. Pick your profile from the dropdown, then click **Test AI Connection** to verify the selected connection works.
+DLE connects to an AI for entry selection through a saved **SillyTavern Connection Manager profile**. Pick your profile from the dropdown, then click **Test AI Connection** to confirm a profile is selected. (The wizard does not send a live request here, so a bad key or endpoint only surfaces on the first generation; use the per-feature Test button in Settings for a real probe.)
 
 > [!NOTE]
 > As of v2.5 the wizard offers only Connection Profile mode — the old Custom Proxy option was removed. No `config.yaml` changes are needed. If you upgraded from an older DeepLore that used a proxy, that setting is migrated to a profile automatically and a one-time notice asks you to choose one.

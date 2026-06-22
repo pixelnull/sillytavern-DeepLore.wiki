@@ -66,7 +66,7 @@ In **DeepLore**, `probability` is a 0.0 to 1.0 fraction. `probability: 0.5` mean
 
 These don't exist in WI. Skim once so you know they're there:
 
-- **Seed entries** (`lorebook-seed`): content sent to the AI search stage as story context on new chats. Force-injected into the writing AI prompt as well. See [[Glossary#Seed Entry]].
+- **Seed entries** (`lorebook-seed`): content sent to the AI search stage as story context on new chats, and exempt from contextual gating so they stay available across the whole chat. They are not unconditionally force-injected into the writing AI the way constants are; a seed entry only reaches the writing AI when it is also matched. See [[Glossary#Seed Entry]].
 - **Bootstrap entries** (`lorebook-bootstrap`): force-inject when chat is short (default: 3 or fewer messages), then become regular triggered entries. See [[Glossary#Bootstrap Entry]].
 - **Guide entries** (`lorebook-guide`): Librarian-only writing and style guides. Never reach the writing AI through any path. See [[AI-Powered Tools#Librarian]].
 - **`summary` field**: tells AI search *when* to pick this entry. Required for AI search to work well. See [[Frontmatter Fields]].

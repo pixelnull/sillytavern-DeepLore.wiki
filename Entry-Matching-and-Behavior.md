@@ -275,10 +275,10 @@ On a brand-new chat (below the New Chat Threshold, default 3 messages), two feat
 
 ### Seed entries (`#lorebook-seed`)
 
-- Entry content is sent to the AI as additional story context alongside the chat.
+- Entry content is sent to the AI search model as additional story context alongside the chat (on new chats only).
 - Helps the AI understand your setting and make better entry selections from minimal context.
-- Not injected into the writing AI's context. Only informs AI search.
-- When seed mode is active, AI search is instructed to fill to maxEntries selections (more aggressive).
+- Not unconditionally force-injected into the writing AI the way constants are. A seed entry reaches the writing AI only when it is also matched, but seed entries are exempt from contextual gating so they stay available across the whole chat.
+- On a new chat, AI search is instructed to fill to its selection target (maxEntries minus any constants), so it returns richer context for the conversation start. Skipped when unlimited entries is on.
 
 ### Bootstrap entries (`#lorebook-bootstrap`)
 

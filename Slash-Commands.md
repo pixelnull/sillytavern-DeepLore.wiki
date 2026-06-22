@@ -192,7 +192,7 @@ AI-summarize a range of chat messages, hide the originals, and prepend the summa
 - `-8` the last 8 messages
 - `7` just message 7
 
-The success toast includes the summary ID and the rollback command to undo it. Uses the Optimize Keys connection settings and the dedicated summary prompt/budgets (System tab is not where these live — see the `summarySystemPrompt`/`summaryMaxTokens`/`summaryTimeout` keys).
+The success toast includes the summary ID and the rollback command to undo it. Uses the Session Scribe connection settings and the dedicated summary prompt/budgets (see the `summarySystemPrompt`/`summaryMaxTokens`/`summaryTimeout` keys).
 
 ---
 

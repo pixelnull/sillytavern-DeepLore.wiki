@@ -18,7 +18,7 @@ excludes:
 
 - `requires`: **all** listed titles must be matched.
 - `excludes`: if **any** listed title is matched, this entry is blocked.
-- Titles must match the target entry's **title** exactly, and are case-sensitive. A typo silently drops the gate, so run `/dle-lint` after editing.
+- Titles must match the target entry's **title** (matching is case-insensitive, but the whole title must match; partial titles do not). A typo silently drops the gate, so run `/dle-lint` after editing.
 
 > [!NOTE]
 > `requires` / `excludes` match by **bare title**, which is cross-vault: a `Castle` entry in vault A satisfies a `requires: [Castle]` gate in vault B. This is intentional. If you have same-named entries in different vaults, be aware they're interchangeable for gating purposes.

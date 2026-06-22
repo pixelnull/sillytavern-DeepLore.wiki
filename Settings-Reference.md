@@ -278,7 +278,7 @@ Tool-assisted lore retrieval and gap detection. When enabled, the writing AI can
 | **Allow vault searches during generation** (Search Tool) | On | Toggle | Enables the `search` tool during generation (gated by Enable Librarian). |
 | **Allow flagging missing lore** (Flag Tool) | On | Toggle | Enables the `flag` tool during generation (gated by Enable Librarian). |
 | **Show tool call details on messages** | On | Toggle | Show the "Consulted lore vault" dropdown on assistant messages when the AI used Librarian tools. |
-| **Per-message activity** | Off | Toggle | When on, gap and flag records are tied to messages: cleared on new generation, kept on swipe, dropdown data persisted per-message. When off (default), gaps accumulate and dropdowns are ephemeral. |
+| **Per-message activity** | On | Toggle | When on (default), gap and flag records are tied to messages: cleared on new generation, kept on swipe, dropdown data persisted per-message. When off, gaps accumulate across messages and dropdowns are ephemeral. (The default flipped from off to on in v2.5; users who had explicitly set it off keep their value.) |
 | **Searches per reply** | `2` | 1-10 | Maximum `search` calls per generation. |
 | **Results per search** | `5` | 1-20 | Maximum entries returned per `search` call. |
 | **Result size limit (tokens)** | `1500` | 500-5000 | Token budget for search results returned to the AI per call. |

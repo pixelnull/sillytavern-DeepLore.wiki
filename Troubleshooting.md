@@ -87,7 +87,7 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 ### AI search too expensive
 - **Fix:** Use two-stage mode instead of AI-only. Keywords pre-filter, reducing AI workload.
 - **Fix:** Use a cheaper model (Claude Haiku, GPT-4o-mini).
-- **Fix:** Reduce **Entry Description Length** (`aiSearchManifestSummaryLength`) to send less text per entry.
+- **Fix:** Reduce **Max Summary Length (chars)** (`aiSearchManifestSummaryLength`) to send less text per entry.
 - **Fix:** Check `/dle-status` for cache hit rate. High cache hits mean fewer API calls.
 
 ### "AI Search Throttled"
@@ -152,8 +152,8 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 
 ### Extension freezes SillyTavern
 - This can happen if the generation lock gets stuck.
-- **Quick fix:** run `/dle-refresh` in chat to reset the lock.
-- If chat input is frozen, refresh the page. The lock auto-recovers after 30 seconds.
+- **Quick fix:** wait. The lock auto-recovers after 30 seconds; the next generation attempt force-releases a stale lock and warns you to check your AI timeout setting.
+- If chat input is still frozen, refresh the page to clear it immediately.
 
 ### Conflicts with other extensions
 - DeepLore uses `setExtensionPrompt()` for injection, which is standard ST API.
@@ -163,11 +163,12 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 
 ## Librarian and function calling
 
-### Function calling stops working in other extensions
+### Librarian falls back to normal generation
 
-The Librarian auto-enables function calling on the active connection when it is in use. If you disable function calling elsewhere while the Librarian is active, tool invocations break.
+The Librarian (Emma) uses native tool calling. It does not flip any global SillyTavern function-calling setting; instead it checks whether the connection profile/provider you routed it to supports tools, and falls back to normal generation if not.
 
-- **Fix:** turn the Librarian off if you need function calling disabled for other tooling.
+- **"Librarian is on but your connection doesn't support function calling":** route the Librarian to a tool-capable provider (Claude, Gemini, OpenAI-compatible, or Cohere) in **Settings → Connection**.
+- **"Librarian skipped: ... is a reasoning-only model and can't use function calling":** pick a model that supports tool use, not a reasoning-only model.
 - See [[Features]] for the full Librarian behavior.
 
 ## Still stuck?

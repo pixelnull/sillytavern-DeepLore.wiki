@@ -32,7 +32,7 @@ The drawer has three zones:
   - **New lore**: create a new vault entry from scratch
   - **Librarian chat**: open the Librarian chat session (Emma)
   - **Graph**: open the relationship graph
-  - **Clear AI Cache**: clear AI search cache so the next generation re-selects from scratch
+  - **Reroll Lore**: clear the AI search cache so the next generation re-selects from scratch
   - **Skip Librarian**: skip Librarian tools for the next generation only
 
 ---
@@ -180,14 +180,14 @@ Quick-access buttons for slash commands, organized in five groups:
 | Group | Tools |
 |-------|-------|
 | **Inspect** | Health Check, Inspect, Status, Simulate |
-| **Notebooks & History** | Author Notebook, AI Notebook, Scribe History |
+| **Notebooks & History** | Author Notebook, AI Notepad, Scribe History |
 | **AI Utilities** | AI Review, Summarize, Optimize Keys |
 | **Vault Ops** | Import World Info, Graph, Refresh, Pins/Blocks |
 | **Get Help** | Setup Wizard, Help |
 
 Each button triggers the matching `/dle-*` slash command. See [[Slash Commands]] for details.
 
-The "AI Notebook" button is wired to `/dle-ai-notepad` (the AI Notepad feature); the button label is the source's working name.
+The "AI Notepad" button is wired to `/dle-ai-notepad` (the AI Notepad feature).
 
 ---
 

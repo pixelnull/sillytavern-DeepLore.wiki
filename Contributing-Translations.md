@@ -12,7 +12,7 @@ Two files per locale:
 
 | Path | What's in it | Format |
 |---|---|---|
-| `locales/dle.{lang}.json` | UI strings: buttons, labels, tooltips, toasts, popups, slash-command help, drawer text, settings | JSON key-value (~2250 keys) |
+| `locales/dle.{lang}.json` | UI strings: buttons, labels, tooltips, toasts, popups, slash-command help, drawer text, settings | JSON key-value (~2300 keys) |
 | `src/i18n/prompts/{lang}.js` | LLM-facing prompts: Librarian (Emma), AI search, Scribe, Auto-Suggest, Optimize Keys, Notepad, Summarize | JavaScript exports |
 
 **What's NOT translated:**

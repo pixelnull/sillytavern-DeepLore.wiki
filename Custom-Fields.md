@@ -37,30 +37,31 @@ Changes are saved to your Obsidian vault and the index rebuilds automatically.
 
 ### YAML file
 
-Field definitions are stored at `DeepLore/field-definitions.yaml` in your primary vault (configurable in settings). You can edit this file directly in Obsidian.
+Field definitions are stored at `DeepLore/field-definitions.yaml` in your primary vault (configurable in settings). You can edit this file directly in Obsidian. Note the top-level `fields:` key: every definition is a list item indented under it. A bare top-level list (no `fields:` wrapper) parses to zero fields.
 
 ```yaml
-- name: era
-  label: Era
-  type: string
-  multi: true
-  gating:
-    enabled: true
-    operator: match_any
-    tolerance: moderate
-  contextKey: era
-  values: []
+fields:
+  - name: era
+    label: Era
+    type: string
+    multi: true
+    gating:
+      enabled: true
+      operator: match_any
+      tolerance: moderate
+    contextKey: era
+    values: []
 
-- name: threat_level
-  label: Threat Level
-  type: number
-  multi: false
-  gating:
-    enabled: true
-    operator: gt
-    tolerance: strict
-  contextKey: threat_level
-  values: []
+  - name: threat_level
+    label: Threat Level
+    type: number
+    multi: false
+    gating:
+      enabled: true
+      operator: gt
+      tolerance: strict
+    contextKey: threat_level
+    values: []
 ```
 
 ### Field definition schema

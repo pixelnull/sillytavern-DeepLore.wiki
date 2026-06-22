@@ -91,7 +91,7 @@ Size estimates: **[S]** small, **[M]** medium, **[L]** large.
 | ~~**Browse List Virtualization**~~ | ~~M~~ | Shipped in 1.0. Virtual scroll with 32px row height, 8-row overscan, absolute positioning. |
 | **Story Timeline View** | M | Scrollable timeline of Session Scribe notes with one-click expansion to full summaries. Replaces popup-based `/dle-scribe-history` with a persistent view. |
 | **Debug Mode Lite** | M | In-drawer panel showing live matching traces, pipeline decisions, and cache state, avoiding the need for browser console or `/dle-inspect`. |
-| **Selectable Graph Algorithm** | M | Let users choose between different graph layout algorithms (force-directed, radial, hierarchical, etc.) for different vault structures and visualization needs. |
+| **Selectable Graph Algorithm** | M | Let users choose between different graph layout algorithms for different vault structures and visualization needs. *(Partially shipped in v2.5: a Layout dropdown offers Force-directed and Layered DAG. Additional algorithms like radial and hierarchical are still open.)* |
 | **True Tool-Use Integration with Thinking Dropdown** | L | Replace the current tool-call workaround (hide intermediate messages, strip on next generation) with a proper integration where Librarian tool-use activity is presented in a collapsible thinking/reasoning dropdown on the final message, similar to how reasoning models show chain-of-thought. The dropdown would show the AI's search queries, what it found, what it flagged, and its reasoning, all in a clean UI instead of relying on ST's raw `tool_invocation` system messages. Eliminates the need to strip or hide intermediate assistant messages and system messages from tool-call rounds. |
 | **Entry Studio** | M-L | In-browser entry viewer/editor with AI chat for adjusting frontmatter and content without needing Obsidian open. Preview AI-written entries before committing to vault. Conversational editing: "add era: Modern to frontmatter", "rewrite the summary". |
 
@@ -110,7 +110,7 @@ Size estimates: **[S]** small, **[M]** medium, **[L]** large.
 | ~~**Dead Entry Detection Cluster**~~ | ~~S~~ | Shipped in 1.0. Orphan nodes clustered in separate grid, gap analysis overlay highlights them. |
 | **Budget Allocation Simulator** | M | Sidebar showing projected token cost: "If these N entries inject, tokens = X, budget remaining = Y." Drag entries into a "likely" list to plan budget before vault changes. |
 | **"What If" Sandbox** | M | Toggle entries on/off and simulate what would inject. Test dependency chains before running `/dle-simulate` on a full chat. |
-| **Alternative Layouts** | M | Layout dropdown: force-directed (current), family tree (character hierarchies), org chart (factions), timeline (by era field), dependency DAG (requires chains as tree). Animate transitions between layouts. |
+| **Alternative Layouts** | M | Layout dropdown: force-directed (current), family tree (character hierarchies), org chart (factions), timeline (by era field), dependency DAG (requires chains as tree). Animate transitions between layouts. *(Partially shipped in v2.5: the Layout dropdown exists with Force-directed and a Layered DAG over `requires` + `cascade` edges, with morph transitions. Family tree, org chart, and timeline layouts are still open.)* |
 | **Path Finding** | M | Select two nodes, highlight shortest path (BFS). Show edge types along the path. Optional: K-shortest-paths for alternatives. Answers "how does this entry unlock that entry?" |
 | ~~**Neighborhood Isolation**~~ | ~~M~~ | Shipped in 1.0. Ego-centric focus mode with N-hop BFS depth, +/- controls, breadcrumb exit, camera fit. |
 | **Multi-Select & Bulk Actions** | M | Shift+click to multi-select, lasso draw. Bulk pin/block, export subset, compare properties, health check selected. |
@@ -153,7 +153,7 @@ Size estimates: **[S]** small, **[M]** medium, **[L]** large.
 
 | Item | Description |
 |------|-------------|
-| **Rebrand to "DeepLore"** | Drop the "Enhanced" suffix once enough features have landed. Base DeepLore is deprecated. (In progress: README, manifest, and v2 surfaces already use "DeepLore".) |
+| ~~**Rebrand to "DeepLore"**~~ | Shipped in v2.5. The "Enhanced" suffix is dropped: manifest display name, README, repo name, and all UI surfaces now read "DeepLore" (the `DLE` / `dle` abbreviation is kept). Base DeepLore is deprecated. |
 
 ---
 

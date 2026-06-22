@@ -245,7 +245,7 @@ Audit vault entries and settings for common issues with `/dle-health`. Runs 30+ 
 
 **Check categories:**
 - **Multi-vault:** enabled vaults, API key validation
-- **Settings:** scan depth disabled, AI mode without profile, proxy URL missing, budget too low, cache TTL, index staleness
+- **Settings:** scan depth disabled, AI mode without profile, a channel still set to the removed Custom Proxy mode (migration prompt), budget too low, cache TTL, index staleness
 - **Entry config:** duplicate titles, empty keys, empty content, orphaned requires/excludes/cascade_links, requires + excludes same title, self-excluding entries, oversized entries (>1500 tokens), missing summary
 - **Gating:** circular requires, unresolved wikilinks, conflicting overrides
 - **AI search:** entries without summary fields

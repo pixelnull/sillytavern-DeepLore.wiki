@@ -18,7 +18,7 @@ The Librarian is how your vault grows as you roleplay. Two halves, one feature.
 **Half 2: Emma.** A separate chat agent (her own connection channel, her own toolset) for authoring entries. You open a flag from the Librarian inbox in the drawer, and chat with Emma about the gap. She checks what already exists, finds similar entries to dedupe against, pulls in any style guides marked `lorebook-guide`, and drafts the new entry. Write-to-vault saves it back to Obsidian.
 
 > [!IMPORTANT]
-> The Librarian auto-enables function calling on the active connection. If you disable function calling elsewhere on that profile, tool invocations break mid-generation with no error toast.
+> The Librarian needs a tool-calling-capable provider. It passes its tool definitions inline with each request rather than toggling any function-calling switch on your profile, so the resolved connection's provider must natively support function calling (see the supported-provider list below). If the resolved provider can't drive tools, the writing AI falls through to SillyTavern's normal generation and a deduplicated warning fires.
 
 ### Writing-AI tools (`search` and `flag`)
 
@@ -33,7 +33,7 @@ The writing AI is capped at `librarianMaxSearches` searches per generation (defa
 
 ### Emma's toolset
 
-Inside an Emma session, she has her own internal tool set (12 tools). Highlights:
+Inside an Emma session, she has her own internal tool set (11 tools, plus a 12th `get_writing_guide` that only appears when `lorebook-guide` entries exist). Highlights:
 
 | Tool | Purpose |
 |---|---|
@@ -63,7 +63,7 @@ Supported tool-calling providers: Claude, Gemini (makersuite/vertexai), OpenAI-c
 3. Verify with `/dle-health` (checks tool-calling support on the resolved profile)
 4. Roleplay normally; gaps will accumulate in the Librarian inbox in the drawer
 
-See also: `librarianPerMessageActivity` (default off) which changes whether gaps clear on each new generation. Off is the original behavior (gaps accumulate across messages); on ties gap and dropdown lifecycle to per-message scope.
+See also: `librarianPerMessageActivity` (default on, as of v2.5) which changes whether gaps clear on each new generation. On ties gap and dropdown lifecycle to per-message scope (gaps clear on new generation, kept on swipe; dropdown data preserved per-message); off is the original behavior (gaps accumulate across messages, dropdowns ephemeral).
 
 ![Librarian tab with a flagged worldbuilding gap opened](https://i.imgur.com/V8RnLdy.png)
 

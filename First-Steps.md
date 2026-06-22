@@ -98,7 +98,7 @@ When you're ready to switch from keywords-only to two-stage:
 
 1. Go to **Settings → Matching → Search Mode** and select **Two-Stage**
 2. In **Settings → Connection → AI Connections**, select or create a SillyTavern Connection Manager profile for AI search, pointed at a fast, cheap model (Haiku, GPT-4o-mini, or any local model that handles structured output well)
-3. Run `/dle-status`. It should show "AI search: enabled"
+3. Run `/dle-status`. It should show "AI Search: on"
 
 > [!NOTE]
 > AI features use SillyTavern Connection Manager profiles. The old Custom Proxy mode was removed in v2.5 — if an old config still has it selected, the health check flags it and points you to pick a profile.

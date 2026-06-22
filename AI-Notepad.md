@@ -3,10 +3,10 @@
 The AI Notepad lets the writing AI keep private session notes: things it should remember across messages but not say out loud. Character motivations, unspoken thoughts, plot threads to revisit, relationship shifts, revealed secrets. The notes are hidden from the visible chat and reinjected as context on the next generation.
 
 > [!NOTE]
-> The settings panel labels this feature **"AI Notebook"**. The wiki uses "AI Notepad" because that matches the setting key prefix (`aiNotepad*`) and the slash command (`/dle-ai-notepad`). Same feature, two names.
+> The settings panel labels this feature **"AI Notepad"** (under Features). Don't confuse it with the separate **Author Notebook** feature, whose name is similar. The setting key prefix is `aiNotepad*` and the slash command is `/dle-ai-notepad`.
 
 This is a different feature from:
-- The **Author's Notebook** (`/dle-notebook`), which is written by you, the author, as a per-chat scratchpad
+- The **Author Notebook** (`/dle-notebook`), which is written by you, the author, as a per-chat scratchpad
 - The **Session Scribe** ([[AI Powered Tools|Scribe]]), which writes longer summaries back to your Obsidian vault
 
 All three coexist; they target different writing tasks and have independent settings.
@@ -81,13 +81,13 @@ Notes are also visible per-message in the **Context Cartographer** popup (the so
 
 ## How notes are stored
 
-Notes live in `chat_metadata.deeplore_ai_notepad` as a plain text string. They persist with the chat: switching chats loads that chat's notes, and notes survive page reloads. The accumulator is capped at 64KB; when it exceeds the cap, oldest blocks are trimmed at paragraph boundaries (`\n\n`).
+Notes live in `chat_metadata.deeplore_ai_notepad` as a plain text string. They persist with the chat: switching chats loads that chat's notes, and notes survive page reloads. The store is trimmed two ways. The primary cap is an entry-count FIFO (`aiNotepadMaxEntries`, default 50): when the line count exceeds the cap, the oldest non-pinned line is dropped (set to 0 to disable). A 64KB character backstop also applies; when the byte length exceeds the cap, oldest blocks are trimmed at paragraph boundaries (`\n\n`).
 
 Each message's extracted notes are also saved on `message.extra.deeplore_ai_notes` for per-message inspection.
 
 ### Pinning notes
 
-In the `/dle-ai-notepad` editor you can **pin** individual lines. Pinned lines are protected: they survive the 64KB cap trim and any deduplication pass, so a critical fact you want kept forever won't be evicted as the note store grows. Pins are stored as normalized keys in `chat_metadata.deeplore_ai_notepad_pins` (per chat). If you later edit a pinned line so it no longer matches its stored key, the pin quietly stops applying rather than erroring.
+In the `/dle-ai-notepad` editor you can **pin** individual lines. Pinned lines are protected: they survive the FIFO entry cap, the 64KB cap trim, and any deduplication pass, so a critical fact you want kept forever won't be evicted as the note store grows. Pins are stored as normalized keys in `chat_metadata.deeplore_ai_notepad_pins` (per chat). If you later edit a pinned line so it no longer matches its stored key, the pin quietly stops applying rather than erroring.
 
 ### Swipe and edit rollback
 

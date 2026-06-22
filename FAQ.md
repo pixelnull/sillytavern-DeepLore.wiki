@@ -15,7 +15,7 @@ Any provider SillyTavern's Connection Manager supports: Anthropic, OpenAI, OpenR
 A fast, cheap model. AI search reads compact entry summaries and picks which ones to inject; it does not generate creative text. **Claude Haiku** and **GPT-4o-mini** are good defaults. Cost runs to a fraction of a cent per message on Haiku-class models.
 
 ### How big can my vault be?
-DeepLore has been tested on 200+ entry vaults and handles them well. Vaults with 40+ entries automatically use a hierarchical pre-filter: entries cluster by category, the AI picks relevant categories, then individual entries within them. Vaults of 1000+ entries work, with slower index builds.
+DeepLore has been tested on 200+ entry vaults and handles them well. For large candidate sets you can turn on the optional Category Pre-filter (off by default): when on, vaults with 40+ keyword-matched entries across 4+ categories cluster by category, the AI picks relevant categories, then individual entries within them. Vaults of 1000+ entries work, with slower index builds.
 
 ### Does this cost money?
 Only if you use AI search or a Librarian feature. Each generation in two-stage mode makes one AI search call (sometimes two for large vaults via the hierarchical pre-filter). On Haiku-class models, that runs to a fraction of a cent per message. Keyword-only mode is free. The sliding window cache reuses recent AI search results when only new chat messages are added, cutting calls further.
@@ -31,7 +31,7 @@ Two linked things:
 The Librarian needs a tool-calling provider (Claude, Gemini, OpenAI-compatible, Cohere). Emma uses her own connection channel, separate from AI search.
 
 > [!IMPORTANT]
-> Turning on the Librarian auto-enables function calling on the active connection profile. If you disable function calling elsewhere, tool invocations break.
+> The Librarian needs function (tool) calling enabled on its connection profile. DeepLore detects whether the resolved profile supports tools and falls back to plain generation if it does not, but it does not flip the profile's function-calling toggle for you. If function calling is disabled on the profile, tool invocations break.
 
 ## Writing entries
 
