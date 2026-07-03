@@ -23,7 +23,7 @@ Adds a book icon button to each AI message's action bar. Click it to see which v
 - Entry metadata: keys, requires, era, location, wikilinks
 
 **Setup:**
-1. Enable "Show Lore Sources Button" in [[Settings Reference|Context Cartographer settings]].
+1. Enable "Show Sources Button" (Settings → Injection) — see [[Settings Reference|Context Cartographer settings]].
 2. Set vault connection names to match your Obsidian vault names exactly to enable deep links.
 
 **Notes:**

@@ -54,11 +54,11 @@ The `lorebook-guide` tag marks an entry as Librarian-only. It is never injected 
 
 The Librarian has its own connection channel (`librarianConnectionMode`), independent of AI Search. Defaults to **Inherit** (resolves to AI Search settings); set it to a specific **Connection Profile** to route Emma through a different model. Tool calling is required, so the resolved provider must support function calling.
 
-Supported tool-calling providers: Claude, Gemini (makersuite/vertexai), OpenAI-compatible, Cohere. Sources without tool support (`ai21`, `perplexity`, `nanogpt`, `pollinations`, `moonshot`) cannot drive the Librarian; the writing AI falls through to ST's normal generation when tool calling is unsupported, and a deduplicated warning fires.
+Supported tool-calling providers: Claude, Gemini (makersuite/vertexai), OpenAI-compatible, Cohere, and other sources SillyTavern reports as tool-capable (nanogpt, ai21, pollinations, moonshot round-trip fine when the underlying model supports function calling). Only `perplexity` is hard-blocked as a source with no tool support. Separately, reasoning-only models (o1, DeepSeek R1, `*-thinking` variants) can't drive tools even on a supported source. When tool calling is unsupported, the writing AI falls through to ST's normal generation and a deduplicated warning fires.
 
 ### Setup
 
-1. Enable **Librarian** in Settings → Features → Librarian
+1. Enable **Librarian** in Settings → Assistants → Librarian
 2. Pick a connection mode (default `inherit` works if your AI Search profile is tool-calling)
 3. Verify with `/dle-health` (checks tool-calling support on the resolved profile)
 4. Roleplay normally; gaps will accumulate in the Librarian inbox in the drawer
@@ -90,7 +90,7 @@ Auto-summarizes your roleplay into timestamped markdown notes written back to yo
 - **Connection Profile**: any saved Connection Manager profile. Use this to route summaries through a different (often cheaper) model.
 
 **Setup:**
-1. Enable **Session Scribe** in Settings → Features → Session Scribe
+1. Enable **Session Scribe** in Settings → Assistants → Session Scribe
 2. Set the auto-scribe interval (every N messages)
 3. Set the Session Folder
 4. Pick a connection mode
@@ -116,7 +116,7 @@ Scans recent chat for characters, places, items, and concepts that lack a vault 
 **Connection options:** Inherit (default), SillyTavern Connection, or Connection Profile.
 
 **Setup:**
-1. Enable **Auto Lorebook** in Settings → Features → Auto Lorebook
+1. Enable **Auto Lorebook** in Settings → Assistants → Auto Lorebook
 2. Set the trigger interval
 3. Optionally set a target folder for new entries
 4. Pick a connection mode

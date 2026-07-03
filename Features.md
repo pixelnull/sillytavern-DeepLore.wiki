@@ -64,7 +64,7 @@ Features that use AI to help you build and maintain your vault. See [[AI-Powered
 
 ## Librarian
 
-Two linked things: writing-AI tools (`search` and `flag`) that run during generation, and Emma, the chat agent for authoring entries from flagged gaps. The Librarian has its own drawer tab, settings subtab, and connection channel. Tool-calling provider required (Claude, Gemini, OpenAI-compatible, Cohere).
+Two linked things: writing-AI tools (`search` and `flag`) that run during generation, and Emma, the chat agent for authoring entries from flagged gaps. The Librarian has its own drawer tab, settings tab, and connection channel. Tool-calling provider required (Claude, Gemini, OpenAI-compatible, Cohere).
 
 | Feature | What it does |
 |---------|-------------|

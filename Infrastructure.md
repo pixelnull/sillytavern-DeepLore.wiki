@@ -14,7 +14,7 @@ DeepLore has six independent AI connection channels. Each feature picks its own 
 | **Session Scribe** | `scribe*` | `inherit` | Auto-summaries written back to the vault every N messages. |
 | **Auto Lorebook** | `autoSuggest*` | `inherit` | AI-suggested new entries from chat content. |
 | **AI Notepad** | `aiNotepad*` | `inherit` | Extract-mode session notes (the post-generation extraction call). Tag mode uses no AI channel of its own. |
-| **Librarian** | `librarian*` | `inherit` (since v3) | Emma's chat sessions and the writing-AI tool calls (`search`, `flag`). Requires a tool-calling-capable connection; falls back to plain generation if unsupported. |
+| **Librarian** | `librarian*` | `inherit` | Emma's chat sessions and the writing-AI tool calls (`search`, `flag`). Requires a tool-calling-capable connection; falls back to plain generation if unsupported. (Default flipped from `profile` to `inherit` in the settings-schema v2→v3 migration for unconfigured users.) |
 | **Optimize Keys** | `optimizeKeys*` | `inherit` | The `/dle-optimize-keys` AI keyword refiner. |
 
 `inherit` mode reuses the AI Search connection's profile and model. The feature still keeps its own `maxTokens` and `timeout`. Set the channel to `profile` and pick its own profile to override.
@@ -40,6 +40,8 @@ Each channel runs in one of two modes:
 > Custom Proxy mode was removed in v2.5. Pick a Connection Profile in
 > DLE Settings → Connection → AI Connections.
 > ```
+>
+> (The error text still names the pre-overhaul "Connection" tab; the tab is now grouped under **Setup → AI Connections** after the 2026-07 settings overhaul.)
 >
 > The proxy code is retained behind the hidden UI for rollback only. Treat Connection Profile as the single supported path.
 
@@ -81,7 +83,7 @@ Connect multiple Obsidian vaults at once. Each vault has its own host, port, API
 
 **Setup:**
 
-1. In Settings → Connection → Obsidian, click **Add Vault** to add a new connection.
+1. In Settings → Setup → Obsidian, click **Add Vault** to add a new connection.
 2. Each vault has Name, Host, Port, HTTPS, API Key, and Enabled.
 3. Click **Test All** to verify all enabled connections.
 4. Use **Scan Vaults** to sweep a port range looking for responding Local REST API instances.
@@ -136,7 +138,7 @@ When the index rebuilds, DLE compares the new index against the previous one and
 
 **Auto-sync polling:** set Auto-Sync Interval to re-check the vault every N seconds. When changes get detected, toast notifications summarize what changed (controlled by Show Sync Change Toasts).
 
-**Manual refresh:** click **Refresh Index** in Settings → System, or run `/dle-refresh`.
+**Manual refresh:** click **Refresh Index** in Settings → System (Tools group), or run `/dle-refresh`.
 
 ---
 
@@ -191,7 +193,7 @@ Most regenerations, swipes, and non-lore-relevant messages reuse cached results 
 
 ## Hierarchical manifest clustering (optional Category Pre-filter)
 
-Off by default. Toggle via AI Search → Show Filtering → **Category Pre-filter**.
+Off by default. Toggle via Settings → Search → (AI section) Show Filtering → **Category Pre-filter**.
 
 For large vaults (40+ selectable entries with 4+ distinct categories), AI search uses a two-call approach:
 

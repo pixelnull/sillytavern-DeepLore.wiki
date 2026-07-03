@@ -36,7 +36,7 @@ Every entry needs YAML frontmatter between `---` fences at the top of the file. 
 | `graph` | boolean | `true` | Set to `false` to exclude this entry from the relationship graph. The entry still works normally for matching and injection. Useful for test entries, meta entries, or entries that add noise to the graph without meaningful connections. |
 
 > [!NOTE]
-> Frontmatter uses underscores for most multi-word fields (`scene_type`, `character_present`, `refine_keys`, `cascade_links`, `selective_logic`), but two fields use camelCase to match SillyTavern's World Info naming: `scanDepth` and `excludeRecursion`. Internally the snake_case fields are stored as camelCase (`sceneType`, `characterPresent`) on VaultEntry objects — use the names exactly as written in the table above in your notes.
+> Frontmatter uses underscores for most multi-word fields (`scene_type`, `character_present`, `refine_keys`, `cascade_links`, `selective_logic`), but two fields use camelCase to match SillyTavern's World Info naming: `scanDepth` and `excludeRecursion`. Either way, **write the field name exactly as shown in the table above** — the parser does not normalize casing or style for you, so `scan_depth` or `sceneType` is silently ignored.
 
 ## Priority guidelines
 

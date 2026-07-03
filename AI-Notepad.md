@@ -3,7 +3,7 @@
 The AI Notepad lets the writing AI keep private session notes: things it should remember across messages but not say out loud. Character motivations, unspoken thoughts, plot threads to revisit, relationship shifts, revealed secrets. The notes are hidden from the visible chat and reinjected as context on the next generation.
 
 > [!NOTE]
-> The settings panel labels this feature **"AI Notepad"** (under Features). Don't confuse it with the separate **Author Notebook** feature, whose name is similar. The setting key prefix is `aiNotepad*` and the slash command is `/dle-ai-notepad`.
+> The settings panel labels this feature **"AI Notepad"** (under the Assistants group). Don't confuse it with the separate **Author Notebook** feature, whose name is similar. The setting key prefix is `aiNotepad*` and the slash command is `/dle-ai-notepad`.
 
 This is a different feature from:
 - The **Author Notebook** (`/dle-notebook`), which is written by you, the author, as a per-chat scratchpad
@@ -43,8 +43,8 @@ Extract mode is useful when your writing model doesn't reliably follow the `<dle
 ## Enabling
 
 1. Open **Settings** (gear icon in the drawer, or the extension settings panel)
-2. Go to the **Features** tab
-3. Check **Enable AI Notebook**
+2. Go to **Assistants → AI Notepad**
+3. Check **Enable AI Notepad**
 4. Choose **Tag** or **Extract** mode
 5. For Extract mode, configure the AI connection (Inherit or a Connection Profile)
 

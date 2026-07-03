@@ -66,7 +66,7 @@ Any provider works: Anthropic, OpenAI, OpenRouter, local models (Ollama, LM Stud
 - You can override the model (e.g., a cheap, fast Haiku-class model even if your profile defaults to a larger one)
 - The profile dropdown shows all compatible saved profiles
 
-**Setup:** open Settings → Connection → AI Connections, expand **AI Search**, select a profile from the dropdown, and optionally set a model override. Click **Test AI Search** to verify.
+**Setup:** open the DeepLore settings popup, go to **Setup → AI Connections**, expand **AI Search**, select a profile from the dropdown, and optionally set a model override. Click **Test AI Search** to verify.
 
 > [!NOTE]
 > The legacy **Custom Proxy** mode (routing AI calls through an external Anthropic-compatible endpoint via SillyTavern's CORS proxy) was removed in v2.5. Connection Profiles cover every provider, including local proxies you previously pointed at via the proxy URL — just add them as a Custom OpenAI-compatible profile in Connection Manager. If you previously used proxy mode, DLE migrated you to Connection Profile automatically on upgrade. DLE AI features no longer require `enableCorsProxy: true` in `config.yaml`.

@@ -20,7 +20,7 @@ Common issues and how to fix them. Run `/dle-health` first; it catches most prob
 - **Check:** Obsidian is not frozen or unresponsive.
 - **Check:** No firewall is blocking localhost connections.
 - **Check:** The Local REST API plugin is enabled (not just installed).
-- **Try:** Increase the cache TTL in Index and Cache settings to reduce connection frequency.
+- **Try:** Increase the cache TTL in Settings → System (under Show Advanced) to reduce connection frequency.
 
 ### HTTPS certificate not trusted
 
@@ -43,7 +43,7 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 
 ### Keywords not triggering
 - **Run:** `/dle-inspect` after sending a message and check the keyword-matches section.
-- **Check:** Scan depth is not 0 (Settings → Matching).
+- **Check:** Scan depth is not 0 (Settings → Search).
 - **Check:** Keywords are in the entry's `keys:` frontmatter field, not just in the content body.
 - **Check:** "Match Whole Words" setting. With it on, "ai" will not match "artificial".
 - **Check:** "Case Sensitive" setting. With it on, "Eris" will not match "eris".
@@ -71,12 +71,12 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 ### "AI search failed, using keyword fallback"
 - **Timed out:** increase the AI Search timeout (default: 20s).
 - **Auth error:** check that your connection profile's API key is valid.
-- **Profile not found:** select a profile in AI Search settings, or create one in Connection Manager.
+- **Profile not found:** select a profile on the AI Search accordion in Settings → Setup → AI Connections, or create one in Connection Manager.
 - **Network error:** verify your connection profile works in SillyTavern's main API panel.
 - **Server error:** the API provider may be down. Try again later.
 
 > [!NOTE]
-> If you see **"Custom Proxy mode was removed in v2.5"**, a channel is still set to the removed proxy mode. Open **Settings → Connection → AI Connections** and pick a Connection Profile for it. (DeepLore migrates `proxy` settings to `profile` automatically on upgrade, but a manually-edited setting can still hit this.)
+> If you see **"Custom Proxy mode was removed in v2.5"**, a channel is still set to the removed proxy mode. Open **Settings → Setup → AI Connections** and pick a Connection Profile for it. (DeepLore migrates `proxy` settings to `profile` automatically on upgrade, but a manually-edited setting can still hit this.)
 
 ### AI search returning empty results
 - **Check:** Entries have a `summary:` field. AI search relies on summaries to decide relevance.
@@ -98,7 +98,7 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 ### AI search timing out with local LLMs
 - Local models (e.g. Magistry 24B, Qwen, Mistral) are often much slower than cloud APIs and may need 60-120 seconds to respond, especially on longer chats.
 - The default AI search timeout is 20,000ms (20 seconds), tuned for fast cloud APIs.
-- **Fix:** Increase the timeout in Settings → AI Search → Show Advanced → Timeout. Values of 60000-120000ms (60-120 seconds) are common for local models. The cap is 999999ms (~16 minutes) for cases where a slow provider routinely runs longer. The same applies to Scribe and Auto-Suggest timeouts in their respective tabs.
+- **Fix:** Increase the AI Search timeout. It lives on the per-tool connection accordion in Settings → Setup → AI Connections (expand **AI Search** → Timeout). Values of 60000-120000ms (60-120 seconds) are common for local models. The cap is 999999ms (~16 minutes) for cases where a slow provider routinely runs longer. The same applies to the Session Scribe and Auto Lorebook timeouts on their own accordions.
 
 ### AI circuit breaker tripped
 - After 2 consecutive AI failures (timeouts, errors), the circuit breaker trips and AI search is disabled for 30 seconds.
@@ -167,7 +167,7 @@ If you are using HTTPS (port 27124) and seeing "Failed to fetch" or "Certificate
 
 The Librarian (Emma) uses native tool calling. It does not flip any global SillyTavern function-calling setting; instead it checks whether the connection profile/provider you routed it to supports tools, and falls back to normal generation if not.
 
-- **"Librarian is on but your connection doesn't support function calling":** route the Librarian to a tool-capable provider (Claude, Gemini, OpenAI-compatible, or Cohere) in **Settings → Connection**.
+- **"Librarian is on but your connection doesn't support function calling":** route the Librarian to a tool-capable provider (Claude, Gemini, OpenAI-compatible, or Cohere) on its accordion in **Settings → Setup → AI Connections**.
 - **"Librarian skipped: ... is a reasoning-only model and can't use function calling":** pick a model that supports tool use, not a reasoning-only model.
 - See [[Features]] for the full Librarian behavior.
 

@@ -51,6 +51,13 @@ Show vault cache status: cached entry count, cache age, browser storage usage (I
 
 ---
 
+### `/dle-clear`
+Wipe the vault cache (IndexedDB) **and** the live in-memory index without re-fetching — a "wipe and stop". Nothing is re-indexed until you run `/dle-refresh`. Unlike `/dle-refresh` (clear + immediately rebuild), this is the intentional override for an emptied vault: after `/dle-clear`, a `/dle-refresh` commits an empty result instead of preserving the last-known entries.
+
+**When to use:** you emptied or moved your lorebook notes and want DLE to forget them completely, or you are troubleshooting a stuck/corrupt cache. (Same wipe as the **Clear Cache** button in `/dle-cache-info`.)
+
+---
+
 ### `/dle-status`
 Show connection info, entry counts, AI search stats, and cache status in a popup.
 
@@ -376,7 +383,7 @@ Clear the folder filter, allowing entries from every folder again.
 ## Setup
 
 ### `/dle-setup`
-Run the guided setup wizard: connect the Obsidian vault, configure the lorebook tag, pick a search mode, and so on. AI search connections are configured separately in the settings panel (Connection → AI Connections; pick a Connection Profile). See [[Installation]].
+Run the guided setup wizard: connect the Obsidian vault, configure the lorebook tag, pick a search mode, and so on. AI search connections are configured separately in the settings panel (Setup → AI Connections; pick a Connection Profile). See [[Installation]].
 
 ---
 
@@ -400,6 +407,7 @@ Run the guided setup wizard: connect the Obsidian vault, configure the lorebook 
 | `/dle-debug [on\|off]` | Toggle debug logging |
 | `/dle-logs [count]` | Recent DLE console entries |
 | `/dle-cache-info` | Vault cache status and storage |
+| `/dle-clear` | Wipe cache and live index (no re-fetch) |
 | `/dle-notebook` | Open Author's Notebook editor |
 | `/dle-ai-notepad [clear]` | View or clear AI Notepad |
 | `/dle-newlore` (`/dle-suggest`) | AI suggests new entries |

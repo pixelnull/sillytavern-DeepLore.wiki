@@ -53,7 +53,7 @@ The load-bearing pieces:
 
 ## Step 3: enable and index
 
-1. Check **Enable DeepLore** in settings
+1. Flip the **Enabled** master switch in the settings header
 2. Click **Refresh Index** (or run `/dle-refresh`)
 3. The header badge should show "1 entries"
 

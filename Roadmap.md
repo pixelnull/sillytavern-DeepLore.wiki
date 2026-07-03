@@ -49,7 +49,7 @@ Size estimates: **[S]** small, **[M]** medium, **[L]** large.
 |---------|------|-------------|
 | **Inclusion Groups** | M | A `group` frontmatter field where only one entry per group injects per chat. User-creatable toggles with a panel UI to select which group member is active. |
 | ~~**Outlet / outletName Support**~~ | ~~M~~ | Shipped. `outlet` frontmatter field maps entries to ST outlet names; injected via `setExtensionPrompt()` with position NONE, read via `{{outlet::key}}` macro. |
-| **Fuzzy Name Matching for Commands** | S | Allow `/dle-pin`, `/dle-block`, and other entry commands to fuzzy-match titles instead of requiring exact names. |
+| ~~**Fuzzy Name Matching for Commands**~~ | ~~S~~ | Shipped in v2.5. `/dle-pin`, `/dle-block`, `/dle-unpin`, `/dle-unblock`, and `/dle-optimize-keys` fuzzy-match titles (a single close match resolves automatically; multiple candidates open a picker) instead of requiring exact names. |
 
 ---
 

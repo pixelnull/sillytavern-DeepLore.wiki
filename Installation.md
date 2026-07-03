@@ -56,7 +56,7 @@ The rest of this section covers manual setup. Skip it if you ran the wizard.
 3. In SillyTavern, go to **Extensions → DeepLore**
 4. Enter the port and API key in the connection fields
 5. Click **Test All**. You should see a success message
-6. Check **Enable DeepLore**
+6. Flip the **Enabled** master switch in the settings header
 7. Click **Refresh Index** to pull entries from your vault
 
 > [!NOTE]
@@ -71,8 +71,8 @@ AI search adds a second pipeline stage: after keyword pre-filtering, an AI model
 AI search reuses an existing SillyTavern API connection through a Connection Manager profile. No extra software, and no `config.yaml` changes.
 
 1. Confirm you have at least one API connection set up in SillyTavern and saved as a Connection Manager profile
-2. In DLE settings, scroll to **AI Search**
-3. Check **Enable AI Search**
+2. In DLE settings, open **Lore pipeline → Search** and check **Enable AI Search** (or set **Mode** to **Two-Stage**)
+3. Open **Setup → AI Connections** and expand the **AI Search** channel
 4. Set connection mode to **Connection Profile** (the only mode in v2.5)
 5. Choose your profile from the dropdown
 6. Optionally set a **Model Override** (e.g., to force a cheaper model like Haiku)
@@ -111,7 +111,7 @@ git pull
 - **Profile missing or broken:** Confirm the selected profile still exists and its underlying API connection works. Test the connection in SillyTavern's main API panel first.
 - **No profile selected:** Pick a profile in AI Search settings, or create one in Connection Manager.
 - **Timeout:** AI search has a configurable timeout (default 20 seconds). Slow providers — especially local models — may need a longer timeout. See [[Settings Reference]].
-- **"Custom Proxy mode was removed in v2.5":** You (or an old setting) still point a channel at proxy mode. Open **Settings → Connection → AI Connections** and pick a Connection Profile for that channel.
+- **"Custom Proxy mode was removed in v2.5":** You (or an old setting) still point a channel at proxy mode. Open **Settings → Setup → AI Connections** and pick a Connection Profile for that channel.
 
 ### No entries found after Refresh Index
 

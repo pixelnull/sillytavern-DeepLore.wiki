@@ -86,7 +86,7 @@ The default. Keywords narrow the field; the AI picks the best from what survives
 Keywords match 20 entries  →  AI selects 8 most relevant  →  Inject 8 + constants
 ```
 
-**Error fallback:** configurable via the AI Error Fallback setting (default: fall back to keyword results). Options: keyword results, constants only, constants + bootstrap, or nothing.
+**Error fallback:** configurable via the AI Error Fallback setting (default: fall back to keyword results). Options: keyword matching, constants only, bootstrap entries only, or nothing.
 
 **Empty fallback:** configurable via the AI Empty Result Fallback setting (default: constants only). Options: constants, constants + bootstrap, keyword results, or nothing.
 

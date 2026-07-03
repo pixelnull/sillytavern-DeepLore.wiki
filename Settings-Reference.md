@@ -2,7 +2,22 @@
 
 Every DeepLore setting, with default, range, and effect. Values match `settings.js` defaults; the constraints column matches `settingsConstraints` (numeric clamp ranges enforced on every load).
 
-![Settings popup showing the Connection tab with Enable toggle, vault connection configuration for test-vault, Add Vault and Test All buttons, multi-vault conflict resolution dropdown, field definitions path, and Vault Tags section](images/dle-settings.png)
+> [!NOTE]
+> ## Settings popup layout (overhauled 2026-07)
+>
+> The settings popup uses a **header strip** (brand + master **Enabled** switch + version chip + wiki link) over a **grouped sidebar**. There are no more two-tier tabs or sub-tabs — nav is flat, organized into collapsible groups, with a **settings search** box at the top and a pinned **About** page as the default landing.
+>
+> | Group | Tabs |
+> |-------|------|
+> | *(pinned)* | **About** (diagnostics, token-estimation, troubleshooting / danger zone) |
+> | **Setup** | Obsidian · AI Connections |
+> | **Lore pipeline** | Search *(merged Matching + AI Search)* · Injection · Prompts |
+> | **Assistants** | Author Notebook · AI Notepad · Session Scribe · Auto Lorebook · Graph · Librarian |
+> | **Tools** | System · Reference |
+>
+> The old **Matching** and **AI Search** tabs are now one **Search** tab. Legacy tab links (`matching`, `ai`, `connection`, `features`) still resolve via aliases. Section headings below name the current group → tab.
+
+![Settings popup showing the Setup group with the Obsidian tab: Enabled master switch, vault connection configuration for test-vault, Add Vault and Test All buttons, multi-vault conflict resolution dropdown, field definitions path, and Vault Tags section](images/dle-settings.png)
 
 > [!IMPORTANT]
 > ## v2.5: Custom Proxy mode removed
@@ -12,17 +27,17 @@ Every DeepLore setting, with default, range, and effect. Values match `settings.
 > - The Custom Proxy radio is **hidden** in the settings UI — you can no longer select it.
 > - If a chat still has a feature saved in proxy mode, DLE shows a boot-time deprecation notice and the AI call throws a descriptive error. `/dle-health` flags it with a fix: pick a Connection Profile.
 > - **`enableCorsProxy: true` is no longer required** for DLE's AI features. (ST's own AI requests may still need it for raw-URL backends.)
-> - **Migration:** open **Connection → AI Connections**, set the feature's Connection Mode to **Connection Profile** (or **Inherit**), and pick a saved Connection Manager profile. Any provider works.
+> - **Migration:** open **Setup → AI Connections**, set the feature's Connection Mode to **Connection Profile** (or **Inherit**), and pick a saved Connection Manager profile. Any provider works.
 >
 > Valid connection modes per feature are now: AI Search → `profile`; Session Scribe / Auto Lorebook → `inherit` / `st` / `profile`; AI Notepad / Librarian / Optimize Keys → `inherit` / `profile`.
 
-## Master toggle (About tab)
+## Master toggle (header strip)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
-| **Enable DeepLore** | Off | Toggle | Master switch (`enabled`). When off, no entries match, no AI calls run, no prompts get injected. The setting is mirrored in the bottom of the SillyTavern Extensions panel and on the About tab of the settings popup. |
+| **Enabled** | Off | Toggle | Master switch (`enabled`), labeled **Enabled** in the popup **header strip** (visible from every tab). When off, no entries match, no AI calls run, no prompts get injected. Also mirrored at the bottom of the SillyTavern Extensions panel. |
 
-## Vault connections (Connection tab → Obsidian sub-tab)
+## Vault connections (Setup → Obsidian)
 
 DLE supports multiple Obsidian vaults. Each vault has its own host, port, API key, HTTPS toggle, and enable flag. Entries from all enabled vaults merge into one index, disambiguated by `vaultSource`.
 
@@ -41,7 +56,7 @@ DLE supports multiple Obsidian vaults. Each vault has its own host, port, API ke
 |---------|---------|-------|-------------|
 | **Multi-Vault Conflict Resolution** | `all` | Dropdown | How to handle entries with the same title across vaults. `all`: keep all (disambiguated by vault source). `first`: keep the first vault's version. `last`: keep the last vault's version. `merge`: merge content from all vaults. |
 
-## Vault tags (Connection tab → Obsidian sub-tab)
+## Vault tags (Setup → Obsidian)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -49,11 +64,11 @@ DLE supports multiple Obsidian vaults. Each vault has its own host, port, API ke
 | **Always-Send Tag** | `lorebook-always` | Tag that forces a note to always inject regardless of keyword matches. Equivalent to `constant: true`. |
 | **Never-Insert Tag** | `lorebook-never` | Tag that prevents a note from ever being injected, even on keyword match. Good for drafts or WIP notes. |
 | **Seed Tag** | `lorebook-seed` | Tag for entries whose content is sent to the AI as story context on new chats. Not injected; only informs AI selection. See [[Features#New Chat Features]]. |
-| **Bootstrap Tag** | `lorebook-bootstrap` | Tag for entries that force-inject when chat is short, then become regular entries. See [[Features#New Chat Features]]. |
+| **Starter Entry Tag** (Bootstrap) | `lorebook-bootstrap` | Tag for entries that force-inject when chat is short, then become regular entries. Labeled "Starter Entry Tag" in the UI (under Show Advanced). See [[Features#New Chat Features]]. |
 | **Librarian Guide Tag** | `lorebook-guide` | Tag for entries Emma reads but the writing AI never sees. Used for writing-style guides. The conflict rule: if both `lorebook-guide` and a regular lorebook tag are set, `guide` wins at runtime. |
 | **New Chat Threshold** | `3` | 1-20 | Message count below which seed context is sent and bootstrap entries force-inject. |
 
-## Field definitions path (Connection tab → Obsidian sub-tab)
+## Field definitions path (Setup → Obsidian)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -61,7 +76,7 @@ DLE supports multiple Obsidian vaults. Each vault has its own host, port, API ke
 
 ![Custom Gating Fields editor showing three defined fields (era, location, and scene_type) each with Type, Gating operator, Context Key, Tolerance, and Allowed Values configuration](images/dle-custom-gating.png)
 
-## Prompts (Prompts tab)
+## Prompts (Lore pipeline → Prompts)
 
 DLE's AI-facing default prompts (search, scribe, notepad, librarian, etc.) are editable. Override files live as `.md` in your vault, and a per-prompt grid lets you Export, Reload, and Reset each one. Two settings govern the tab:
 
@@ -70,9 +85,9 @@ DLE's AI-facing default prompts (search, scribe, notepad, librarian, etc.) are e
 | **AI Prompt Language** (`aiPromptLocale`) | (follow UI) | Locale for the AI-facing default prompts, separate from the UI locale. Empty follows the SillyTavern UI locale. Pin to a specific language (e.g. English) if you do not trust machine-translated prompts to preserve model behavior. User-overridden prompt text is unaffected. |
 | **Prompts Folder Path** (`promptsFolderPath`) | `DeepLore/prompts/` | Vault folder where editable prompt-override `.md` files live. Sibling to `field-definitions.yaml`. |
 
-## AI connections (Connection tab → AI Connections sub-tab)
+## AI connections (Setup → AI Connections)
 
-This sub-tab houses one accordion section per AI feature. Each section configures a connection channel: AI Search, Session Scribe, Auto Lorebook, AI Notepad (extract mode), Librarian, and Optimize Keys. The per-feature connection settings live with the feature in this reference, so look up each setting in its own section below.
+This tab houses one accordion section per AI feature. Each section configures a connection channel: AI Search, Session Scribe, Auto Lorebook, AI Notepad (extract mode), Librarian, and Optimize Keys. The per-feature connection settings live with the feature in this reference, so look up each setting in its own section below.
 
 **Connection modes** (see the [v2.5 migration callout](#v25-custom-proxy-mode-removed) above — Custom Proxy is gone):
 
@@ -84,13 +99,15 @@ This sub-tab houses one accordion section per AI feature. Each section configure
 
 AI Search is the only feature that cannot inherit (it is the source). Librarian's default mode is `inherit` (it was `profile` before; changed in a settings migration). Each feature can override mode, profile, and model independently — even when inheriting, the per-feature Model / Max Tokens / Timeout still apply. The channels are deliberately independent so users can route Emma to a tool-calling model while AI search runs on something cheap.
 
-## Search mode (Matching tab)
+> The **Search** tab merges what used to be two separate tabs (**Matching** and **AI Search**) into one page. The keyword/budget half and the AI-selection half share the tab; the AI half greys out when Search Mode is `keywords-only`. Section headings below reflect the single merged tab.
+
+## Search mode (Lore pipeline → Search)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Search Mode** | `two-stage` | Dropdown. `keywords-only`: keywords only, no AI. `two-stage`: keywords pre-filter, then AI selects from the manifest. `ai-only`: full vault sent to AI. See [[AI Search]]. |
 
-## Matching and budget (Matching tab)
+## Matching and budget (Lore pipeline → Search)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -103,7 +120,7 @@ AI Search is the only feature that cannot inherit (it is the source). Librarian'
 | **Unlimited Token Budget** | Off | Toggle | Remove the token budget cap. A warning toast fires if injected lore exceeds 20% of context. |
 | **Token Budget** | `3072` | 100-100000 | Maximum total tokens to inject when Unlimited Token Budget is off. Entries are added in priority order until the budget hits. |
 
-### Repetition control (Matching tab)
+### Repetition control (Lore pipeline → Search)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -111,7 +128,7 @@ AI Search is the only feature that cannot inherit (it is the source). Librarian'
 | **Boost After N Skips** | `5` | 2-20 | Consecutive generations an entry is skipped before its freshness boost kicks in. |
 | **Penalize After N in a Row** | `2` | 2-10 | Consecutive generations an entry is injected before its frequency penalty kicks in. |
 
-### Matching advanced (Matching tab → Show Advanced)
+### Matching advanced (Lore pipeline → Search → Show Advanced)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -128,7 +145,7 @@ AI Search is the only feature that cannot inherit (it is the source). Librarian'
 | **Compress imports by default** (`importCompressByDefault`) | Off | Toggle | When on, World Info import compresses each entry's body (caveman-style) before writing to the vault, annotated `compress: caveman` in frontmatter. Per-import option can override. |
 | **Example Messages import handling** (`wiImportEmHandling`) | `append` | Dropdown | How World Info import treats Example Messages entries (ST positions 5/6). `append`: convert to a normal entry with a "## Example Dialogue" subheader. `skip`: drop them. |
 
-## Injection (Injection tab)
+## Injection (Lore pipeline → Injection)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -155,24 +172,26 @@ The Injection Overview table on the Injection tab covers three injection types (
 >
 > In `prompt_list` mode, the global Lore Entries position/depth/role settings are ignored. The Prompt Manager controls placement. Per-entry frontmatter overrides with custom depth or position still create separate injection groups that bypass the PM.
 
-## AI search (AI Search tab)
+## AI search (Lore pipeline → Search, AI section)
 
-Visible when Search Mode is `two-stage` or `ai-only`.
+The AI-selection settings live in the lower half of the Search tab. Active when Search Mode is `two-stage` or `ai-only` (greyed out under `keywords-only`).
+
+> AI Search's **connection** fields (mode, profile, model override, max tokens, timeout — the first five rows below) are set on the **AI Search accordion** in **Setup → AI Connections**, not on the Search tab. The Search tab links across to them ("Connection settings: AI Connections under Setup"). They are documented here so all of AI Search's settings stay together.
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
-| **Connection Mode** | `profile` | Radio | AI Search routes through a saved Connection Manager profile. (Custom Proxy mode was removed in v2.5 — see the migration callout at the top of this page.) |
-| **Connection Profile** | (none) | Select | Pick a saved Connection Manager profile. Any provider works. |
-| **Model Override** | (none) | Text | Optional model override. Leave empty to use the profile's model. |
-| **Max Response Tokens** | `1024` | 64-4096 | Token limit for the AI response. Keep low; only a small JSON array is needed. |
-| **Timeout (ms)** | `20000` | 1000-999999 | Maximum wait before falling back to keyword-only results. Local models may need 60000-120000ms; cloud APIs typically respond in 5000-15000ms. Cap is intentionally permissive — set this past 120000ms only if you know your provider routinely runs longer. |
+| **Connection Mode** *(Setup → AI Connections)* | `profile` | Radio | AI Search routes through a saved Connection Manager profile. (Custom Proxy mode was removed in v2.5 — see the migration callout at the top of this page.) |
+| **Connection Profile** *(Setup → AI Connections)* | (none) | Select | Pick a saved Connection Manager profile. Any provider works. |
+| **Model Override** *(Setup → AI Connections)* | (none) | Text | Optional model override. Leave empty to use the profile's model. |
+| **Max Tokens** *(Setup → AI Connections)* | `1024` | 64-4096 | Token limit for the AI response. Keep low; only a small JSON array is needed. |
+| **Timeout (ms)** *(Setup → AI Connections)* | `20000` | 1000-999999 | Maximum wait before falling back to keyword-only results. Local models may need 60000-120000ms; cloud APIs typically respond in 5000-15000ms. Cap is intentionally permissive — set this past 120000ms only if you know your provider routinely runs longer. |
 | **AI Confidence Threshold** | `low` | Dropdown | Minimum confidence level for AI selections. `low`: accept all (high+medium+low). `medium`: accept medium and high. `high`: high only. |
 | **AI Error Fallback** | `keyword` | Dropdown | What to inject when AI search errors out. `keyword`: fall back to keyword-matched results. `constants_only`: constants only. `bootstrap_only`: constants and bootstrap entries. `none`: nothing. |
 | **AI Empty Result Fallback** | `constants` | Dropdown | What to inject when the AI intentionally returns `[]`. `constants`: constants only. `constants_bootstrap`: constants and bootstrap entries. `keyword`: keyword results. `none`: nothing. |
 
 **Test AI Search** tests the connection. **Preview AI Prompt** shows the full prompt that would be sent. **AI Stats** shows session usage: AI calls, cache hits, estimated input/output tokens.
 
-### AI search prompt and context (AI Search → Show Prompt & Context)
+### AI search prompt and context (Search tab → Show Prompt & Context)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -186,7 +205,7 @@ Visible when Search Mode is `two-stage` or `ai-only`.
 | **Response Prefill Mode** (`responsePrefillMode`) | `off` | Dropdown | Inject seed text as the last assistant message so the writing AI continues from it. `off`: no injection. `anthropic-only`: only when the model is Claude. `all-providers`: apply to every chat-completion source. |
 | **Response Prefill Seed** (`responsePrefillSeed`) | (none) | Text | The prefill text injected when a prefill mode is active. |
 
-### AI search filtering (AI Search → Show Filtering)
+### AI search filtering (Search tab → Show Filtering)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -194,21 +213,24 @@ Visible when Search Mode is `two-stage` or `ai-only`.
 | **Category Filtering Strength** (Hierarchical Aggressiveness) | `0.8` | 0.0-0.8 | How aggressively the category pre-filter culls entries. 0.0 keeps all categories. 0.8 trims up to 80%. The safety valve falls back to the full manifest if filtering would remove more than this fraction. |
 | **AI Entry Description Mode** (Manifest Summary Mode) | `prefer_summary` | Dropdown | How entry descriptions are built for the AI manifest. `prefer_summary`: use `summary` if present, fall back to truncated content. `summary_only`: only include entries with summaries. `content_only`: always truncate content, ignore summaries. |
 
-### Optimize Keys (AI Search → Show AI Utilities)
+### Optimize Keys (Search tab → Show AI Utilities)
 
-Settings for the `/dle-optimize-keys` command, which refines entry keywords using AI analysis.
+Settings for the `/dle-optimize-keys` command, which refines entry keywords using AI analysis. The Mode and Prompt live here; the connection rows (mode/profile/model/tokens/timeout) live on the **Optimize Keys accordion** in **Setup → AI Connections**.
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
 | **Optimize Keys Mode** | `keyword` | Dropdown | `keyword`: refine existing keywords without AI. `two-stage`: use AI to analyze entry content and suggest better keywords. |
 | **Optimize Keys Prompt** | (none) | Text | Override the default optimization prompt. |
-| **Connection Mode** | `inherit` | Radio | `inherit` uses the AI Search connection, or pick `profile` (saved profile). |
-| **Connection Profile** | (none) | Select | Profile mode only. |
-| **Model Override** | (none) | Text | Override the model used for keyword optimization. Empty inherits from AI Search. |
-| **Max Tokens** | `1024` | 256-8192 | Maximum tokens for the optimization response. |
-| **Timeout (ms)** | `30000` | 5000-999999 | Request timeout for optimization calls. |
+| **Connection Mode** *(Setup → AI Connections)* | `inherit` | Radio | `inherit` uses the AI Search connection, or pick `profile` (saved profile). |
+| **Connection Profile** *(Setup → AI Connections)* | (none) | Select | Profile mode only. |
+| **Model Override** *(Setup → AI Connections)* | (none) | Text | Override the model used for keyword optimization. Empty inherits from AI Search. |
+| **Max Tokens** *(Setup → AI Connections)* | `1024` | 256-8192 | Maximum tokens for the optimization response. |
+| **Timeout (ms)** *(Setup → AI Connections)* | `30000` | 5000-999999 | Request timeout for optimization calls. |
 
-## Author's Notebook (Features tab → Author Notebook)
+> [!NOTE]
+> **Where the per-assistant connection settings live.** Each assistant that makes AI calls (Session Scribe, Auto Lorebook, AI Notepad extract mode, Librarian) has its **enable/behavior** settings on its own tab in the **Assistants** group, but its **connection** settings (Connection Mode, Profile, Model Override, Max Tokens, Timeout) live on that tool's accordion in **Setup → AI Connections**. The connection rows are documented under each assistant below so the feature's settings stay together; the tab that actually renders them is AI Connections.
+
+## Author's Notebook (Assistants → Author Notebook)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -216,7 +238,7 @@ Settings for the `/dle-optimize-keys` command, which refines entry keywords usin
 
 Position, depth, and role for the Author's Notebook live on the Injection tab. See the Injection table above.
 
-## AI Notepad (Features tab → AI Notebook)
+## AI Notepad (Assistants → AI Notepad)
 
 AI-managed session notes that accumulate context across a conversation. The AI either writes notes inline using `<dle-notes>` tags (`tag` mode) or a post-generation extraction call pulls notes from the AI's response (`extract` mode). The accumulated notes get injected alongside regular lore. See [[Features#AI Notepad]].
 
@@ -234,7 +256,7 @@ AI-managed session notes that accumulate context across a conversation. The AI e
 
 Position, depth, and role for the AI Notepad live on the Injection tab.
 
-## Session Scribe (Features tab → Session Scribe)
+## Session Scribe (Assistants → Session Scribe)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -249,7 +271,7 @@ Position, depth, and role for the AI Notepad live on the Injection tab.
 | **Max Response Tokens** | `1024` | 256-4096 | Maximum tokens for the summary response. |
 | **Timeout (ms)** | `60000` | 5000-999999 | Request timeout for summary generation. |
 
-## Auto Lorebook (Features tab → Auto Lorebook)
+## Auto Lorebook (Assistants → Auto Lorebook)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -266,7 +288,7 @@ Position, depth, and role for the AI Notepad live on the Injection tab.
 
 Use `/dle-newlore` to trigger on-demand at any time.
 
-## Librarian (Features tab → Librarian)
+## Librarian (Assistants → Librarian)
 
 Tool-assisted lore retrieval and gap detection. When enabled, the writing AI can call `search` and `flag` tools during generation to look up vault entries and flag missing lore. The Librarian session UI (`/dle-librarian`) opens an interactive chat with Emma for drafting new entries. See [[Features#Librarian]].
 
@@ -306,7 +328,7 @@ Tool-assisted lore retrieval and gap detection. When enabled, the writing AI can
 | **System Prompt Mode** | `default` | Radio | `default`: built-in Librarian system prompt. `append`: add custom text after the default. `override`: replace the role/persona section only (manifest, gap context, chat, draft, tools, response format still appended). `strict-override`: pure passthrough, custom text IS the entire system prompt. |
 | **Custom System Prompt** | (none) | Text | Custom system prompt text. Used in `append`, `override`, and `strict-override` modes. |
 
-## Graph (Features tab → Graph)
+## Graph (Assistants → Graph)
 
 Settings for the interactive entry relationship graph (`/dle-graph`). The graph also has its own in-window settings panel (gear icon) with live sliders and presets. Changes save to your DLE settings and persist.
 
@@ -326,7 +348,7 @@ Settings for the interactive entry relationship graph (`/dle-graph`). The graph 
 
 Graph physics presets (Compact, Balanced, Spacious, Ginormous) set Repulsion / Gravity / Damping to recommended combinations. Individual sliders fine-tune from there.
 
-## Index and cache (System tab → Show Advanced)
+## Index and cache (Tools → System → Show Advanced)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|
@@ -338,7 +360,7 @@ Graph physics presets (Compact, Balanced, Spacious, Ginormous) set Repulsion / G
 
 **Refresh Index** clears the cache and re-fetches all entries. **Test Match** simulates a generation to show which entries would match. **Browse** opens the entry browser.
 
-## System advanced (System tab)
+## System advanced (Tools → System)
 
 | Setting | Default | Range | Description |
 |---------|---------|-------|-------------|

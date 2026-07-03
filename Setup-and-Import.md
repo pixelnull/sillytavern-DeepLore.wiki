@@ -73,7 +73,7 @@ Three ways to feed the importer:
 
 ### Example Messages handling (v2.5)
 
-ST positions 5 (`before_example_messages`) and 6 (`after_example_messages`) have no DLE equivalent. Two modes, selectable via `Settings → Connection → WI Import → Example Messages`:
+ST positions 5 (`before_example_messages`) and 6 (`after_example_messages`) have no DLE equivalent. Two modes, selectable via `Settings → Lore pipeline → Search → Import → WI Example Messages on import`:
 
 - **Append (default)** — convert to normal entry, prepend `## Example Dialogue\n\n` to body, map position to before/after.
 - **Skip** — drop these entries entirely.

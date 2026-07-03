@@ -25,7 +25,7 @@ BM25 (Best Matching 25) is a term-frequency / inverse-document-frequency algorit
 - Entries with long, descriptive content that overlaps thematically with the chat
 - Entries where you forgot to add a keyword that the chat is using
 
-**Setup:** check "Enable Fuzzy Search" in [[Settings Reference|Matching & Budget settings]].
+**Setup:** check "Enable Fuzzy Search" in the settings popup under **Search** (Lore pipeline group). See [[Settings Reference]].
 
 **Notes:**
 
@@ -47,7 +47,7 @@ When enabled (off by default), entries with more keyword occurrences in the scan
 
 - Experimental setting. Test with your vault to see if it helps or hurts selection quality.
 - Only affects keyword matching, not AI search.
-- Enable in [[Settings Reference|Matching & Budget settings]] under Show Advanced.
+- Enable in the settings popup under **Search** (Lore pipeline group) → Show Advanced. See [[Settings Reference]].
 
 ---
 
@@ -114,7 +114,7 @@ probability: 0.5   # ~50% chance to trigger when keywords match
 
 Global setting (not per-entry). Skips re-injecting an entry for N generations after it was last injected. Saves context by avoiding redundant lore repetition.
 
-**Setup:** set "Re-injection Cooldown" in [[Settings Reference|Matching & Budget settings]] (0 = disabled).
+**Setup:** set "Repeat Cooldown" (Re-injection Cooldown) in the settings popup under **Search** → Show Advanced → Re-injection Control (0 = disabled). See [[Settings Reference]].
 
 **Notes:**
 
@@ -130,8 +130,8 @@ Global setting that prevents the same entries from being injected in consecutive
 
 **Setup:**
 
-1. Check "Strip Duplicate Injections" in [[Settings Reference|Matching & Budget settings]].
-2. Set the "Lookback Depth" (default 2: checks last 2 generations).
+1. Check "Skip Recently Injected" (Strip Duplicate Injections) in the settings popup under **Search** → Show Advanced → Re-injection Control.
+2. Set the "Lookback Depth" (default 2: checks last 2 generations). See [[Settings Reference]].
 
 **Notes:**
 
@@ -149,9 +149,9 @@ Tracks how many generations have passed since each entry was last injected. Stal
 
 **Setup:**
 
-1. Enable "Entry Decay" in [[Settings Reference|Entry Decay settings]].
-2. Set the **Boost Threshold** (default 5): generations without injection before the freshness boost.
-3. Set the **Penalty Threshold** (default 2): consecutive injections before the frequency penalty.
+1. Enable "Enable Repetition Control" (Entry Decay) in the settings popup under **Search** (Lore pipeline group).
+2. Set **Boost After N Skips** (default 5): generations without injection before the freshness boost.
+3. Set **Penalize After N in a Row** (default 2): consecutive injections before the frequency penalty. See [[Settings Reference]].
 
 **Notes:**
 
@@ -265,7 +265,7 @@ When enabled, automatically matches the active character's vault entry by name o
 
 **Use case:** keep the lore for your current roleplay character available without relying on their name appearing in the most recent messages.
 
-**Setup:** check "Active Character Boost" in [[Settings Reference|Matching & Budget settings]].
+**Setup:** check "Auto-match active character" in the settings popup under **Search** (Lore pipeline group). See [[Settings Reference]].
 
 ---
 

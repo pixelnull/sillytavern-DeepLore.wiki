@@ -55,7 +55,7 @@ A persistent per-chat scratchpad injected into every generation. Use it for auth
 
 **Setup:**
 
-1. Enable "Enable Author's Notebook" in [[Settings Reference|Author's Notebook settings]].
+1. Enable "Enable Author Notebook" in the settings popup under **Author Notebook** (Assistants group). See [[Settings Reference]].
 2. Choose injection position (Before Main Prompt, After Main Prompt, or In-chat at depth).
 3. Open the editor and start writing.
 
